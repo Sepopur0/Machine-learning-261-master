@@ -1,0 +1,45 @@
+{
+  "dataset": "house_sales",
+  "fingerprint": "ed28953ec5fc86523f257048f0de8ed98a015264cbea8752c4bd391b2348cc4e",
+  "n_samples": 21613,
+  "n_features": 17,
+  "categorical": [
+    "waterfront",
+    "date_year"
+  ],
+  "numerical": [
+    "bedrooms",
+    "bathrooms",
+    "sqft_living",
+    "sqft_lot",
+    "grade",
+    "sqft_above",
+    "sqft_basement",
+    "yr_built",
+    "yr_renovated",
+    "lat",
+    "long",
+    "sqft_living15",
+    "sqft_lot15",
+    "date_month",
+    "date_day"
+  ],
+  "missing_cells": 0,
+  "duplicate_feature_rows": 1,
+  "cardinality": {
+    "waterfront": 2,
+    "date_year": 2
+  },
+  "classes": null,
+  "target_summary": {
+    "count": 21613.0,
+    "mean": 13.0478193715726,
+    "std": 0.5266833372794048,
+    "min": 11.225256725762893,
+    "25%": 12.682154639033877,
+    "50%": 13.017005083966255,
+    "75%": 13.377007146164305,
+    "max": 15.856731016694035
+  },
+  "class_counts": null
+}

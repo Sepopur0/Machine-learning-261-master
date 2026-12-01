@@ -1,0 +1,20 @@
+{
+  "purpose": "Method contrasts from the approved scope; exploratory, not preregistered before data collection",
+  "family_size": 3,
+  "pairs": [
+    {
+      "model_a": "catboost",
+      "model_b": "lightgbm"
+    },
+    {
+      "model_a": "catboost",
+      "model_b": "xgboost"
+    },
+    {
+      "model_a": "lightgbm",
+      "model_b": "xgboost"
+    }
+  ],
+  "all_pairs_family_size": 3,
+  "adjustment": "Holm applied separately to the planned family and to the all-pairs diagnostic family"
+}

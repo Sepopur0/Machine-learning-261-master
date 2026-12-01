@@ -1,0 +1,56 @@
+{
+  "config": {
+    "dataset": "house_sales",
+    "models": [
+      "xgboost",
+      "lightgbm",
+      "catboost",
+      "mlp",
+      "resnet",
+      "ft_transformer",
+      "mlp_ple"
+    ],
+    "out": "results/part_b/house_main",
+    "n_trials": 20,
+    "n_splits": 5,
+    "n_repeats": 2,
+    "max_epochs": 50,
+    "n_estimators": 1000,
+    "patience": 12,
+    "batch_size": 256,
+    "threads": 2,
+    "seed": 0,
+    "device": "cpu",
+    "train_sizes": [
+      1000,
+      2000,
+      5000,
+      10000,
+      null
+    ],
+    "tuning_mode": "first_split",
+    "split_dir": "splits",
+    "house_source_scale": "log",
+    "val_fraction": 0.2,
+    "tabpfn_max_train": 10000,
+    "n_bags": 3
+  },
+  "fingerprint": "ed28953ec5fc86523f257048f0de8ed98a015264cbea8752c4bd391b2348cc4e",
+  "environment": {
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "processor": "arm",
+    "python": "3.12.14",
+    "libraries": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "optuna": "5.1.0",
+      "torch": "2.15.0",
+      "xgboost": "3.4.1",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "openml": "0.15.1",
+      "tabpfn": "10.3.0"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "params": {
+    "n_blocks": 1,
+    "d_main": 256,
+    "d_hidden_factor": 2.615487611231301,
+    "dropout_hidden": 0.25056023182996895,
+    "dropout_out": 0.021615340007928464,
+    "lr": 0.0003442531796114806,
+    "weight_decay": 3.1597120213268765e-05,
+    "num_prep": "quantile",
+    "max_epochs": 50,
+    "patience": 12,
+    "batch_size": 256
+  },
+  "score": 0.17711101538153332,
+  "seconds": 6.232425040914677
+}

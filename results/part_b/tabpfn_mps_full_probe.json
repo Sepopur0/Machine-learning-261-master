@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "fit_seconds": 2.281193249975331,
+  "infer_seconds": 18.224270707927644,
+  "finite": true,
+  "n_train": 1000,
+  "n_test": 4323
+}

@@ -1,0 +1,40 @@
+{
+  "dataset": "house_sales",
+  "model": "resnet",
+  "run_id": 9,
+  "n_train": 5000,
+  "n_fit": 4000,
+  "n_val": 1000,
+  "n_test": 4322,
+  "params": {
+    "n_blocks": 1,
+    "d_main": 256,
+    "d_hidden_factor": 2.615487611231301,
+    "dropout_hidden": 0.25056023182996895,
+    "dropout_out": 0.021615340007928464,
+    "lr": 0.0003442531796114806,
+    "weight_decay": 3.1597120213268765e-05,
+    "num_prep": "quantile",
+    "max_epochs": 50,
+    "patience": 12,
+    "batch_size": 256
+  },
+  "metrics": {
+    "rmse": 0.19919631220956502,
+    "mae_log": 0.14593367808653598,
+    "r2_log": 0.8586269657124482,
+    "rmse_raw": 154748.31660115413,
+    "mae_raw": 82936.83264898222,
+    "r2_raw": 0.8327818923676594
+  },
+  "train_time": 1.742950833053328,
+  "infer_time": 0.020332165993750095,
+  "tune_time": 128.62532283191103,
+  "actual_fit_samples": 4000,
+  "device": "cpu",
+  "best_iteration": null,
+  "provenance": {
+    "source": "results/part_b/house_cpu_aux",
+    "manifest_sha256": "5b1ef10615f055f8ac7c9eb2dfe89e4db885c80ca309ff5f109a8507fe24eb8f"
+  }
+}

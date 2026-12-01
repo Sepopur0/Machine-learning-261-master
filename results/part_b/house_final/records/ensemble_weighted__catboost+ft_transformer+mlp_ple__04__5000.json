@@ -1,0 +1,33 @@
+{
+  "dataset": "house_sales",
+  "model": "ensemble_weighted__catboost+ft_transformer+mlp_ple",
+  "run_id": 4,
+  "n_train": 5000,
+  "n_fit": 4000,
+  "n_val": 1000,
+  "n_test": 4322,
+  "params": {
+    "members": [
+      "catboost",
+      "ft_transformer",
+      "mlp_ple"
+    ],
+    "weights": [
+      0.5084261452597865,
+      0.3186545437922492,
+      0.17291931094796442
+    ]
+  },
+  "metrics": {
+    "rmse": 0.1691927202065593,
+    "mae_log": 0.12382863979879027,
+    "r2_log": 0.8949612001580168,
+    "rmse_raw": 121659.18750016943,
+    "mae_raw": 68150.17543166172,
+    "r2_raw": 0.8815758354200212
+  },
+  "train_time": 19.236315958783962,
+  "infer_time": 0.14936520892661065,
+  "tune_time": 906.2682366243098,
+  "timing_note": "Sum of member costs, plus weight fitting/combination; not a new end-to-end timing run"
+}

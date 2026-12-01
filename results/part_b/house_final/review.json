@@ -1,0 +1,52 @@
+{
+  "valid": true,
+  "complete": true,
+  "completed_model_runs": 410,
+  "expected_model_runs": 410,
+  "additional_ensemble_runs": 100,
+  "trials": [
+    {
+      "model": "xgboost",
+      "tuning_run": 0,
+      "completed": 20,
+      "expected": 20
+    },
+    {
+      "model": "lightgbm",
+      "tuning_run": 0,
+      "completed": 20,
+      "expected": 20
+    },
+    {
+      "model": "catboost",
+      "tuning_run": 0,
+      "completed": 20,
+      "expected": 20
+    },
+    {
+      "model": "mlp",
+      "tuning_run": 0,
+      "completed": 20,
+      "expected": 20
+    },
+    {
+      "model": "resnet",
+      "tuning_run": 0,
+      "completed": 20,
+      "expected": 20
+    },
+    {
+      "model": "ft_transformer",
+      "tuning_run": 0,
+      "completed": 20,
+      "expected": 20
+    },
+    {
+      "model": "mlp_ple",
+      "tuning_run": 0,
+      "completed": 20,
+      "expected": 20
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,35 @@
+{
+  "dataset": "house_sales",
+  "model": "ft_transformer",
+  "run_id": 8,
+  "n_train": 5000,
+  "n_fit": 4000,
+  "n_val": 1000,
+  "n_test": 4322,
+  "params": {
+    "n_blocks": 3,
+    "d_token": 64,
+    "attn_dropout": 0.27909152983890834,
+    "ffn_dropout": 0.08643579823215056,
+    "lr": 0.0008964971423446301,
+    "weight_decay": 1.0439766029886566e-06,
+    "num_prep": "quantile",
+    "max_epochs": 50,
+    "patience": 12,
+    "batch_size": 256
+  },
+  "metrics": {
+    "rmse": 0.19101324694760913,
+    "mae_log": 0.13916842810185667,
+    "r2_log": 0.8629240495749909,
+    "rmse_raw": 122849.29331503519,
+    "mae_raw": 74847.15584460828,
+    "r2_raw": 0.86370836803788
+  },
+  "train_time": 9.213959167012945,
+  "infer_time": 0.07024058396928012,
+  "tune_time": 818.5468606672948,
+  "actual_fit_samples": 4000,
+  "device": "mps",
+  "best_iteration": null
+}

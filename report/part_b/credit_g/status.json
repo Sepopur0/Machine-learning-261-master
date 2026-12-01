@@ -1,0 +1,51 @@
+{
+  "complete": true,
+  "coverage": [
+    {
+      "model": "xgboost",
+      "train_size": "full",
+      "completed": 15,
+      "expected": 15
+    },
+    {
+      "model": "lightgbm",
+      "train_size": "full",
+      "completed": 15,
+      "expected": 15
+    },
+    {
+      "model": "catboost",
+      "train_size": "full",
+      "completed": 15,
+      "expected": 15
+    }
+  ],
+  "config": {
+    "dataset": "credit_g",
+    "models": [
+      "xgboost",
+      "lightgbm",
+      "catboost"
+    ],
+    "out": "results/part_b/credit_g",
+    "n_trials": 20,
+    "n_splits": 5,
+    "n_repeats": 3,
+    "max_epochs": 200,
+    "n_estimators": 1000,
+    "patience": 16,
+    "batch_size": 128,
+    "threads": 2,
+    "seed": 0,
+    "device": "cpu",
+    "train_sizes": [
+      null
+    ],
+    "tuning_mode": "first_split",
+    "split_dir": "splits",
+    "house_source_scale": "log",
+    "val_fraction": 0.2,
+    "tabpfn_max_train": 10000,
+    "n_bags": 3
+  }
+}

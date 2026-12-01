@@ -1,0 +1,114 @@
+Báo cáo phần B — house_sales
+
+ĐÃ ĐỦ CÁC LƯỢT TRONG CẤU HÌNH
+
+Dữ liệu: OpenML 44051. Giao thức: 5-fold × 2 lần lặp, seed gốc 0; validation 20% của train ngoài. Mọi mô hình dùng chung split.
+
+Tuning: 20 trial Optuna RandomSampler/mô hình; mode=first_split. DL tối đa 50 epoch, batch 256, patience 12; GBDT tối đa 1000 cây. TabPFN không tuning nếu được chạy.
+
+Mục tiêu tuning là RMSE validation cho hồi quy và log-loss validation cho phân loại. Đây là lựa chọn siêu tham số; các metric test chỉ được tính sau bước fit cuối của từng cấu hình.
+
+Thiết bị mặc định: cpu; ngoại lệ theo mô hình: {'ft_transformer': 'mps', 'tabpfn': 'mps', 'tabpfn_bagging': 'mps'}. Thời gian được đo trên cùng máy, với thiết bị đã ghi trong cấu hình; không phải so sánh CPU thuần cho mọi mô hình.
+
+Chương 3 — Kết quả House
+
+Dataset kiểm tra thực tế có 21,613 mẫu, 17 feature (15 số, 2 categorical), 0 ô feature thiếu. Các con số này lấy từ dữ liệu đã tải, khớp fingerprint của thực nghiệm.
+
+Target của bản OpenML 44051 đã là log giá. Không lấy log lần nữa. Metric rmse là RMSE trên log giá. rmse_raw/mae_raw/r2_raw tính sau exp; mae_log/r2_log ở thang log. Không hiệu chỉnh bias khi exp.
+
+n_train gồm phần fit và validation, tương thích CSV của A. Các fold có thể lệch một dòng; bảng tổng hợp gộp chúng theo mức full. Mức nhỏ dùng tập con lồng nhau của train và validation, tách biệt với test. Siêu tham số tái dùng từ mức full; learning curve vì vậy đánh giá cấu hình đã chọn trên full.
+
+ensemble_weighted__catboost+ft_transformer+mlp_ple: rmse = 0.16540 ± 0.00338; 10 lượt.
+
+ensemble_mean__catboost+ft_transformer+mlp_ple: rmse = 0.16570 ± 0.00340; 10 lượt.
+
+lightgbm: rmse = 0.16624 ± 0.00361; 10 lượt.
+
+catboost: rmse = 0.16693 ± 0.00355; 10 lượt.
+
+xgboost: rmse = 0.16724 ± 0.00322; 10 lượt.
+
+tabpfn_bagging: rmse = 0.17156 ± 0.00374; 10 lượt.
+
+mlp_ple: rmse = 0.17200 ± 0.00390; 10 lượt.
+
+ft_transformer: rmse = 0.17296 ± 0.00414; 10 lượt.
+
+tabpfn: rmse = 0.17769 ± 0.00427; 10 lượt.
+
+resnet: rmse = 0.17794 ± 0.00396; 10 lượt.
+
+mlp: rmse = 0.17912 ± 0.00331; 10 lượt.
+
+Trong các kết quả hiện có, ensemble_weighted__catboost+ft_transformer+mlp_ple có rmse trung bình tốt nhất (0.16540). Đây là mô tả điểm số; cần đọc kiểm định trước khi kết luận khác biệt.
+
+Trong nhóm GBDT, lightgbm đạt RMSE log trung bình thấp nhất (0.16624); trong ba mạng DL cơ sở, ft_transformer thấp nhất (0.17296). Hiệu số DL − GBDT là +0.00673. So sánh này chỉ mô tả House và cấu hình đang chạy, chưa chứng minh ưu thế trên dữ liệu bảng nói chung.
+
+Ảnh hưởng của kích thước dữ liệu
+
+catboost: RMSE log từ 0.20468 ở mức 1000 dòng thành 0.16693 ở mức 17290 dòng; mức giảm tương đối +18.4%. Giá trị dương là giảm lỗi; các mức giữa và độ lệch chuẩn thể hiện trên learning curve.
+
+ft_transformer: RMSE log từ 0.21663 ở mức 1000 dòng thành 0.17296 ở mức 17290 dòng; mức giảm tương đối +20.2%. Giá trị dương là giảm lỗi; các mức giữa và độ lệch chuẩn thể hiện trên learning curve.
+
+lightgbm: RMSE log từ 0.21448 ở mức 1000 dòng thành 0.16624 ở mức 17290 dòng; mức giảm tương đối +22.5%. Giá trị dương là giảm lỗi; các mức giữa và độ lệch chuẩn thể hiện trên learning curve.
+
+mlp: RMSE log từ 0.27304 ở mức 1000 dòng thành 0.17912 ở mức 17290 dòng; mức giảm tương đối +34.4%. Giá trị dương là giảm lỗi; các mức giữa và độ lệch chuẩn thể hiện trên learning curve.
+
+mlp_ple: RMSE log từ 0.21099 ở mức 1000 dòng thành 0.17200 ở mức 17290 dòng; mức giảm tương đối +18.5%. Giá trị dương là giảm lỗi; các mức giữa và độ lệch chuẩn thể hiện trên learning curve.
+
+resnet: RMSE log từ 0.24463 ở mức 1000 dòng thành 0.17794 ở mức 17290 dòng; mức giảm tương đối +27.3%. Giá trị dương là giảm lỗi; các mức giữa và độ lệch chuẩn thể hiện trên learning curve.
+
+tabpfn: RMSE log từ 0.18081 ở mức 1000 dòng thành 0.17769 ở mức 17290 dòng; mức giảm tương đối +1.7%. Giá trị dương là giảm lỗi; các mức giữa và độ lệch chuẩn thể hiện trên learning curve.
+
+xgboost: RMSE log từ 0.21209 ở mức 1000 dòng thành 0.16724 ở mức 17290 dòng; mức giảm tương đối +21.1%. Giá trị dương là giảm lỗi; các mức giữa và độ lệch chuẩn thể hiện trên learning curve.
+
+Chương 4 — Cải tiến
+
+Numerical embedding: mlp_ple dùng các ngưỡng quantile chỉ fit trên train, mã hóa piecewise linear và projection học được theo từng feature. Cấu hình này được tuning với cùng số trial như MLP thường.
+
+Với hai ngưỡng liên tiếp q_b và q_(b+1), thành phần mã hóa là clip((x − q_b)/(q_(b+1) − q_b), 0, 1). Các thành phần được chiếu qua trọng số học được riêng cho từng feature rồi nối với categorical embedding trước MLP. Số bin tìm trong {8,16,32}, chiều embedding số trong {4,8}; khoảng ngưỡng trùng nhau được chặn bằng epsilon để tránh chia cho 0. Đây là biến thể cài đặt của nhóm, không tuyên bố tái lập nguyên xi mọi cấu hình của bài tham khảo.
+
+MLP thường và MLP+PLE được tuning riêng với ngân sách bằng nhau. Vì vậy kết quả so sánh hai biến thể sau tuning, chưa cô lập tuyệt đối ảnh hưởng của embedding khi giữ cố định mọi siêu tham số backbone.
+
+Embedding thay đổi RMSE log trung bình từ 0.17912 thành 0.17200; chênh lệch embedding − MLP = -0.00713. Giá trị âm là cải thiện.
+
+Ensemble kết hợp các thành viên được khai báo trong params. Bản mean dùng trọng số bằng nhau; bản weighted tối thiểu hóa MSE validation với trọng số không âm, tổng bằng 1. Test chỉ để đánh giá. Dự đoán được gộp trên thang log giá trước khi exp để tính metric thang gốc. Chi phí ensemble là tổng chi phí thành viên cộng bước kết hợp; thời gian tuning của thành viên được báo riêng.
+
+ensemble_weighted__catboost+ft_transformer+mlp_ple: RMSE log trung bình 0.16540, chênh lệch so với mô hình đơn có điểm trung bình tốt nhất (lightgbm) là -0.00084. Đây là so sánh mô tả sau đánh giá; không dùng việc chọn mô hình đơn tốt nhất trên test để học trọng số ensemble.
+
+ensemble_mean__catboost+ft_transformer+mlp_ple: RMSE log trung bình 0.16570, chênh lệch so với mô hình đơn có điểm trung bình tốt nhất (lightgbm) là -0.00054. Đây là so sánh mô tả sau đánh giá; không dùng việc chọn mô hình đơn tốt nhất trên test để học trọng số ensemble.
+
+TabPFN v2 dùng tối đa 1000 dòng fit mỗi thành viên; bagging dùng 3 tập con ngẫu nhiên không hoàn lại trong mỗi tập, có thể chồng lặp giữa các tập. Trục learning curve là n_train danh nghĩa trước giới hạn TabPFN, không phải số dòng fit thực tế của TabPFN. Bagging chỉ chạy ở các mức ghi trong train_sizes_by_model của manifest.
+
+TabPFN sử dụng checkpoint tiền huấn luyện, nên fit chủ yếu chuẩn bị context và tiền xử lý; phần suy luận có thể chiếm phần lớn thời gian. Không tính chi phí tiền huấn luyện checkpoint vào train_time của thực nghiệm này; đây là khác biệt với các mô hình học từ đầu.
+
+Bagging thay đổi RMSE log trung bình của TabPFN từ 0.17769 thành 0.17156, hiệu số -0.00613. Đọc thêm bảng thời gian để đánh giá lợi ích so với chi phí nhiều lần suy luận.
+
+Kiểm định và mức độ khác biệt
+
+Bảng kiểm định chính gồm 9 cặp theo các câu hỏi phương pháp của thí nghiệm. Holm áp dụng trong nhóm cặp này. Các cặp được xác định theo phạm vi phương pháp, không lọc theo p-value; đây là phân tích thăm dò, không phải kế hoạch đăng ký trước khi thu thập dữ liệu. Bảng all_pairs_exploratory giữ mọi cặp và hiệu chỉnh Holm riêng trên toàn bộ nhóm cặp để đối chiếu.
+
+mlp so với mlp_ple: hiệu số RMSE trung bình +0.00713, CI 95% có hiệu chỉnh [+0.00100, +0.01326], Wilcoxon p sau Holm=0.017578, corrected t-test p sau Holm=0.19156, 10 cặp. Các kiểm định này mang tính thăm dò khi dùng first_split.
+
+ft_transformer so với mlp: hiệu số RMSE trung bình -0.00616, CI 95% có hiệu chỉnh [-0.01203, -0.00029], Wilcoxon p sau Holm=0.017578, corrected t-test p sau Holm=0.24931, 10 cặp. Các kiểm định này mang tính thăm dò khi dùng first_split.
+
+tabpfn so với tabpfn_bagging: hiệu số RMSE trung bình +0.00613, CI 95% có hiệu chỉnh [+0.00126, +0.01100], Wilcoxon p sau Holm=0.017578, corrected t-test p sau Holm=0.15392, 10 cặp. Các kiểm định này mang tính thăm dò khi dùng first_split.
+
+Có 6 cặp đạt p < 0,05 theo Wilcoxon + Holm nhưng không đạt theo corrected t-test + Holm. Hai cách kiểm định chưa nhất quán ở các cặp này; không kết luận ưu thế chắc chắn chỉ dựa trên một kết quả kiểm định thuận lợi.
+
+Hạn chế và cách diễn giải
+
+Nếu tuning_mode=first_split, siêu tham số chọn trên split đầu có thể chịu ảnh hưởng từ các mẫu trở thành test ở split sau. Kết quả và p-value chỉ nên xem là thăm dò; việc dùng cùng giao thức không loại bỏ rủi ro này. Để kiểm tra chặt chẽ, chạy lại với per_split trong thư mục output riêng.
+
+Các fold dùng chung dữ liệu nên không độc lập. Bảng paired_comparisons có Wilcoxon + Holm và corrected resampled t-test, khoảng tin cậy hiệu số có hiệu chỉnh phần train chồng lặp. Đây vẫn là xấp xỉ. Khoảng tin cậy 95% là cho từng cặp, không phải khoảng tin cậy đồng thời sau hiệu chỉnh nhiều so sánh. Chỉ xuất kiểm định khi có ít nhất 10 cặp; mean_a_minus_b âm là A tốt hơn B đối với RMSE. Không kết luận tổng quát về DL so với GBDT từ riêng House.
+
+Dataset có một cặp dòng feature trùng nhau, giữ nguyên bản benchmark. Chưa có ID bất động sản để thực hiện group split; nếu cùng căn nhà xuất hiện nhiều lần, đánh giá ngẫu nhiên có thể lạc quan.
+
+Nguồn: OpenML; mã nguồn mô hình DL do A bàn giao; GBDT dùng XGBoost, LightGBM, CatBoost. Tham khảo phương pháp: Gorishniy et al. (2021), Revisiting Deep Learning Models for Tabular Data; Gorishniy et al. (2022), On Embeddings for Numerical Features in Tabular Deep Learning, arXiv:2203.05556; Nadeau và Bengio (2003), Inference for the Generalization Error.
+
+Tài liệu tham khảo
+OpenML dataset house_sales: https://www.openml.org/d/44051
+Grinsztajn, Oyallon và Varoquaux (2022). Why do tree-based models still outperform deep learning on tabular data?: https://arxiv.org/abs/2207.08815
+Gorishniy et al. (2022). On Embeddings for Numerical Features in Tabular Deep Learning: https://arxiv.org/abs/2203.05556
+scikit-learn. Statistical comparison of models using grid search; công thức Nadeau và Bengio: https://scikit-learn.org/stable/auto_examples/model_selection/plot_grid_search_stats.html
+Prior Labs. TabPFN source and checkpoint documentation: https://github.com/PriorLabs/TabPFN

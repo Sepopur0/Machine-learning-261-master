@@ -1,0 +1,16 @@
+{
+  "params": {
+    "learning_rate": 0.18119025126885313,
+    "subsample": 0.8188928996702889,
+    "colsample_bytree": 0.9890737439859537,
+    "reg_alpha": 0.10085837246027565,
+    "reg_lambda": 0.6178958785050741,
+    "num_leaves": 25,
+    "min_child_samples": 59,
+    "n_estimators": 1000,
+    "patience": 16,
+    "n_jobs": 2
+  },
+  "score": 0.47531413901169284,
+  "seconds": 0.025989499990828335
+}

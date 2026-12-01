@@ -1,0 +1,42 @@
+REVIEW PHẦN B THEO KẾ HOẠCH ĐÃ DUYỆT
+
+1. Môi trường và dữ liệu — ĐẠT
+Môi trường .venv cài đủ thư viện; requirements thường và bản khóa phiên bản macOS có sẵn. Đã tải credit-g (1.000 mẫu, 20 feature) và House Sales (21.613 mẫu, 17 feature). Audit dữ liệu và fingerprint được lưu tại results/data_audit/. Target House đã là log giá, không log thêm lần nữa. Smoke test gốc của A chạy qua 3 mô hình × 3 loại bài toán.
+
+2. GBDT + Optuna — ĐẠT
+Có XGBoost, LightGBM, CatBoost với fit/predict/predict_proba, tiền xử lý chỉ fit train và early stopping validation. Credit-g hoàn thành 20 trial/mô hình và 15 lượt/mô hình: 45 lượt chính. results/part_b/credit_g/review.json xác nhận dữ liệu dự đoán, metric và split hợp lệ.
+
+3. Benchmark House — ĐẠT
+GBDT và DL dùng chung split 5-fold × 2 lần lặp, validation bên trong train. Mỗi mô hình có tuning đủ 20 trial; TabPFN dùng cấu hình checkpoint v2. DL tối đa 50 epoch, early stopping patience 12, batch 256. FT-Transformer và TabPFN dùng GPU Apple Metal; các mô hình còn lại chạy CPU. CSV giữ cột chung và bổ sung n_fit/n_val/tune_time/train_size để C tổng hợp đúng.
+
+4. Learning curve — ĐẠT
+8 mô hình/biến thể × 5 mức (1k, 2k, 5k, 10k, full) × 10 lượt = 400 lượt. Biểu đồ và mean ± sample std nằm trong report/part_b/house/. n_train gồm fit và validation theo quy ước A; full được gộp đúng dù số dòng lệch một đơn vị giữa các fold.
+
+5. Numerical embedding — ĐẠT
+MLP+PLE có ngưỡng quantile chỉ tính từ train và projection học được theo từng feature. Có 50 kết quả ghép cặp với MLP thường, cùng ngân sách tuning. RMSE log trung bình ở full: MLP 0,17912; MLP+PLE 0,17200. Hai biến thể được tuning riêng nên chưa cô lập hoàn toàn ảnh hưởng của embedding khi cố định backbone.
+
+6. Ensemble và bagging — ĐẠT
+Có 100 kết quả ensemble: trung bình đều và trọng số học trên validation, cho 5 mức × 10 lượt. Thành viên cố định là CatBoost + FT-Transformer + MLP+PLE. Có thêm 10 lượt TabPFN bagging ở full, 3 tập con mỗi lượt, tối đa 1.000 mẫu/thành viên. Tổng bộ House: 410 lượt mô hình và 100 kết quả ensemble.
+
+7. Báo cáo, dọn code, README và kiểm tra — ĐẠT
+Đã viết nội dung kết quả House và chương cải tiến, bảng metric/thời gian, biểu đồ và tài liệu tham khảo. Có 9 cặp kiểm định theo câu hỏi phương pháp; bảng chẩn đoán 55 cặp được giữ riêng, đều công bố Holm và corrected t-test. Đây là phân tích thăm dò, không đăng ký trước dữ liệu. Toàn bộ 22 test code qua; review tính lại metric từ dự đoán, kiểm tra cùng split, không chồng lấn train/val/test. Resume thực tế giữ nguyên 510 bản ghi và SHA-256 CSV. README có lệnh tái chạy; notebook Colab có kiểm tra cấu trúc và cú pháp, chưa chạy thực tế trên Colab. ZIP source được đóng gói riêng, không chứa môi trường, dữ liệu hay trọng số lớn.
+
+KẾT QUẢ FULL ĐÁNG CHÚ Ý
+Ensemble trọng số: RMSE log 0,16540 ± 0,00338. LightGBM là mô hình đơn có điểm trung bình tốt nhất: 0,16624 ± 0,00361. TabPFN đơn: 0,17769; bagging: 0,17156. Đây là mô tả điểm số; các phép kiểm định có thể chưa nhất quán, không kết luận ưu thế chắc chắn chỉ từ điểm trung bình hoặc một p-value thuận lợi.
+
+GIỚI HẠN ĐƯỢC GHI RÕ
+Tuning first_split theo quy ước A có nguy cơ lạc quan giữa các split; muốn đánh giá chặt chẽ hơn có chế độ per_split. Các fold phụ thuộc nhau, kiểm định có hiệu chỉnh nhưng vẫn là xấp xỉ. TabPFN dùng giới hạn 1.000 mẫu/thành viên; trục learning curve là kích thước pool trước giới hạn này. Chi phí ensemble là tổng chi phí thành viên cộng kết hợp, không phải một lần đo huấn luyện mới.
+
+ĐẦU RA CHÍNH
+report/part_b/house/report.html
+report/part_b/house/report_vi.txt
+report/part_b/house/metrics_summary.csv
+report/part_b/house/paired_comparisons.csv
+results/part_b/house_final/results.csv
+results/part_b/house_final/review.json
+results/part_b/house_final/resume_review.json
+results/part_b/credit_g/results.csv
+results/part_b/tests.xml
+README.md
+notebooks/part_b_colab.ipynb
+output/part_b_source.zip

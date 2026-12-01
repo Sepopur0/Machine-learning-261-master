@@ -1,0 +1,39 @@
+{
+  "dataset": "house_sales",
+  "model": "lightgbm",
+  "run_id": 0,
+  "n_train": 10000,
+  "n_fit": 8000,
+  "n_val": 2000,
+  "n_test": 4323,
+  "params": {
+    "learning_rate": 0.015869764502934387,
+    "subsample": 0.896019878606162,
+    "colsample_bytree": 0.7053260060740538,
+    "reg_alpha": 0.005447230509958064,
+    "reg_lambda": 0.0011436676847492325,
+    "num_leaves": 60,
+    "min_child_samples": 55,
+    "n_estimators": 1000,
+    "patience": 12,
+    "n_jobs": 2
+  },
+  "metrics": {
+    "rmse": 0.16899903091621624,
+    "mae_log": 0.120111958012046,
+    "r2_log": 0.8932569350991201,
+    "rmse_raw": 121033.66240654266,
+    "mae_raw": 65282.7752348908,
+    "r2_raw": 0.8768195295865169
+  },
+  "train_time": 1.3932812078855932,
+  "infer_time": 0.33369804196991026,
+  "tune_time": 16.065301956841722,
+  "actual_fit_samples": 8000,
+  "device": "cpu",
+  "best_iteration": 568,
+  "provenance": {
+    "source": "results/part_b/house_cpu_aux",
+    "manifest_sha256": "5b1ef10615f055f8ac7c9eb2dfe89e4db885c80ca309ff5f109a8507fe24eb8f"
+  }
+}

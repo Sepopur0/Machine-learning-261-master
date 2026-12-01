@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+data_cache/
+catboost_info/
+results/**/predictions/
+results/part_b/*pilot/
+results/part_b/house_main/
+results/part_b/house_cpu_aux/
+results/part_b/house_tabpfn/
+output/
+*.pt
+*.pth

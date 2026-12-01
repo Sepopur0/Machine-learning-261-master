@@ -1,0 +1,39 @@
+{
+  "dataset": "house_sales",
+  "model": "xgboost",
+  "run_id": 7,
+  "n_train": 10000,
+  "n_fit": 8000,
+  "n_val": 2000,
+  "n_test": 4323,
+  "params": {
+    "learning_rate": 0.01944552954372629,
+    "subsample": 0.9482929224709505,
+    "colsample_bytree": 0.6826876621357706,
+    "reg_alpha": 2.693248059246497,
+    "reg_lambda": 0.08987621100554034,
+    "max_depth": 6,
+    "min_child_weight": 9.919027519934518,
+    "n_estimators": 1000,
+    "patience": 12,
+    "n_jobs": 2
+  },
+  "metrics": {
+    "rmse": 0.1642807664111041,
+    "mae_log": 0.11931843117294617,
+    "r2_log": 0.900461460043558,
+    "rmse_raw": 118115.68621610603,
+    "mae_raw": 65108.635254000284,
+    "r2_raw": 0.8872124596513139
+  },
+  "train_time": 0.7809666669927537,
+  "infer_time": 0.01895774994045496,
+  "tune_time": 8.455929585034028,
+  "actual_fit_samples": 8000,
+  "device": "cpu",
+  "best_iteration": 760,
+  "provenance": {
+    "source": "results/part_b/house_cpu_aux",
+    "manifest_sha256": "5b1ef10615f055f8ac7c9eb2dfe89e4db885c80ca309ff5f109a8507fe24eb8f"
+  }
+}
