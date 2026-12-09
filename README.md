@@ -2,6 +2,8 @@
 
 ## Phần B — GBDT và House Sales
 
+**Người làm phần C đọc trước:** [Ghi chú bàn giao B → C](HANDOFF_B_TO_C.md).
+
 Phân công chính thức theo ảnh nhóm đã chốt: B làm GBDT + Optuna, chạy House bằng GBDT/DL,
 learning curve, numerical embedding, ensemble/bagging, viết kết quả House và chương cải tiến.
 
