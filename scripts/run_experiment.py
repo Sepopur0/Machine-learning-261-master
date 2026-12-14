@@ -1,4 +1,9 @@
-"""Chạy MLP / ResNet / FT-Transformer / TabPFN trên một dataset với giao thức chung của nhóm.
+"""[ĐÃ THAY THẾ] Dùng `scripts/run_gbdt.py --config configs/credit_g_dl.json` (runner chung experiments/runner.py).
+
+Script này tuning bằng TPE và ghi CSV thiếu các cột n_fit, n_val, tune_time, train_size nên KHÔNG khớp kết quả GBDT của B.
+Giữ lại chỉ để tham khảo. Mô tả gốc:
+
+Chạy MLP / ResNet / FT-Transformer / TabPFN trên một dataset với giao thức chung của nhóm.
 
 Ví dụ (credit-g, đủ giao thức: 5-fold x 3 lần lặp = 15 lần chạy, cùng 20 trial tuning):
     python scripts/run_experiment.py --dataset credit_g --models mlp resnet ft_transformer tabpfn \
