@@ -20,6 +20,7 @@ from tabgbdt.tune import suggest as suggest_gbdt
 from tabgbdt.models import MODEL_NAMES as GBDT_NAMES
 from .house_data import load_cached, fingerprint, HouseTarget, house_metrics
 from .models import get_model, MODEL_NAMES
+from .feature_subsets import select_features
 
 
 def atomic_json(path, value):
@@ -202,6 +203,8 @@ def run(cfg, models=None, max_runs=None):
             raise ValueError('Per-model train sizes must be a nonempty subset of train_sizes')
     if ds.name == 'house_sales':
         ds.y = HouseTarget(cfg['house_source_scale']).transform(ds.y)
+    # Phần C: chọn tập đặc trưng (mặc định giữ nguyên). Đặt SAU fingerprint/split để dùng chung split.
+    ds = select_features(ds, cfg.get('feature_set', 'all'), cfg.get('drop_feature_prefixes', []))
     manifest = dict(config=cfg, fingerprint=raw_fingerprint, environment=environment())
     manifest_path = root / 'manifest.json'
     if manifest_path.exists():

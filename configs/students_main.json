@@ -1,0 +1,47 @@
+{
+  "dataset": "students",
+  "models": [
+    "xgboost",
+    "lightgbm",
+    "catboost",
+    "mlp",
+    "resnet",
+    "ft_transformer",
+    "tabpfn"
+  ],
+  "out": "results/part_c/students_main",
+  "n_trials": 20,
+  "n_splits": 5,
+  "n_repeats": 3,
+  "max_epochs": 100,
+  "n_estimators": 1000,
+  "patience": 16,
+  "batch_size": 128,
+  "threads": 2,
+  "seed": 0,
+  "device": "cpu",
+  "tuning_mode": "first_split",
+  "split_dir": "splits",
+  "house_source_scale": "log",
+  "val_fraction": 0.2,
+  "tabpfn_max_train": 10000,
+  "n_bags": 3,
+  "device_overrides": {
+    "ft_transformer": "cuda",
+    "tabpfn": "cuda"
+  },
+  "train_sizes": [
+    500,
+    1000,
+    2000,
+    null
+  ],
+  "train_sizes_by_model": {
+    "xgboost": [
+      null
+    ],
+    "resnet": [
+      null
+    ]
+  }
+}
