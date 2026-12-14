@@ -13,6 +13,9 @@ class GBDTModel:
             raise ValueError(task)
         self.name, self.task, self.cat_cols = name, task, list(cat_cols)
         self.params, self.seed = dict(params or {}), seed
+        self.device = str(device)
+        self.use_gpu = self.device.startswith('cuda')
+        self.gpu_id = self.device.split(':')[1] if ':' in self.device else '0'
 
     def fit(self, X_tr, y_tr, X_val, y_val):
         self.prep = TreePreprocessor(self.cat_cols, native=self.name == 'catboost').fit(X_tr)
@@ -25,7 +28,8 @@ class GBDTModel:
         if self.name == 'xgboost':
             from xgboost import XGBClassifier, XGBRegressor
             cls = XGBRegressor if reg else XGBClassifier
-            self.model_ = cls(n_estimators=trees, tree_method='hist', n_jobs=threads,
+            gpu = {'device': 'cuda'} if self.use_gpu else {}
+            self.model_ = cls(n_estimators=trees, tree_method='hist', n_jobs=threads, **gpu,
                               random_state=self.seed, early_stopping_rounds=patience,
                               eval_metric='rmse' if reg else ('logloss' if self.task == 'binary' else 'mlogloss'), **p)
             self.model_.fit(tr, y_tr, eval_set=[(va, y_val)], verbose=False)
@@ -40,7 +44,8 @@ class GBDTModel:
         else:
             from catboost import CatBoostClassifier, CatBoostRegressor
             cls = CatBoostRegressor if reg else CatBoostClassifier
-            self.model_ = cls(iterations=trees, thread_count=threads, random_seed=self.seed,
+            gpu = {'task_type': 'GPU', 'devices': self.gpu_id} if self.use_gpu else {}
+            self.model_ = cls(iterations=trees, thread_count=threads, random_seed=self.seed, **gpu,
                               loss_function='RMSE' if reg else ('Logloss' if self.task == 'binary' else 'MultiClass'),
                               cat_features=self.cat_cols, allow_writing_files=False, verbose=False, **p)
             self.model_.fit(tr, y_tr, eval_set=(va, y_val), early_stopping_rounds=patience, use_best_model=True)

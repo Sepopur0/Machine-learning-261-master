@@ -1,7 +1,0 @@
-{
-  "passed": true,
-  "records_before": 510,
-  "records_after": 510,
-  "csv_sha256_before": "51c697336a832e346ca51f4445ba2dee61393f3bc7b907ebc5dbc9d456473f2b",
-  "csv_sha256_after": "51c697336a832e346ca51f4445ba2dee61393f3bc7b907ebc5dbc9d456473f2b"
-}

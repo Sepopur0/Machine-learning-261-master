@@ -1,0 +1,17 @@
+@@ __init__
+         self.params, self.seed = dict(params or {}), seed
++        self.device = str(device)
++        self.use_gpu = self.device.startswith('cuda')   # chỉ 'cuda'/'cuda:N' bật GPU; cpu/mps -> CPU
++        self.gpu_id = self.device.split(':')[1] if ':' in self.device else '0'
+
+@@ fit — XGBoost
+-            self.model_ = cls(n_estimators=trees, tree_method='hist', n_jobs=threads,
++            gpu = {'device': 'cuda'} if self.use_gpu else {}
++            self.model_ = cls(n_estimators=trees, tree_method='hist', n_jobs=threads, **gpu,
+                               random_state=self.seed, early_stopping_rounds=patience, ...
+
+@@ fit — CatBoost
+-            self.model_ = cls(iterations=trees, thread_count=threads, random_seed=self.seed,
++            gpu = {'task_type': 'GPU', 'devices': self.gpu_id} if self.use_gpu else {}
++            self.model_ = cls(iterations=trees, thread_count=threads, random_seed=self.seed, **gpu,
+                               loss_function=..., cat_features=self.cat_cols, ...
