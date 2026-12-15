@@ -22,6 +22,10 @@ GBDT = ['xgboost', 'lightgbm', 'catboost']
 DL = ['mlp', 'resnet', 'ft_transformer']
 CORE = GBDT + DL + ['tabpfn']
 # Các cặp xác định TRƯỚC khi nhìn kết quả (câu hỏi nghiên cứu), dùng chung mọi dataset.
+# Màu cố định theo mô hình (thứ tự 7 ô đầu của bảng màu đã kiểm chứng): màu đi theo thực thể, không theo thứ hạng.
+MODEL_COLORS = {'xgboost': '#257de0', 'lightgbm': '#f47230', 'catboost': '#00b894', 'mlp': '#f2a600',
+                'resnet': '#ee7fac', 'ft_transformer': '#6a4ce2', 'tabpfn': '#ec4647'}
+NEUTRAL_COLOR = '#8a8a8a'   # biến thể/ensemble ngoài 7 mô hình chính
 DEFAULT_PAIRS = [('catboost', m) for m in ['xgboost', 'lightgbm', 'mlp', 'resnet', 'ft_transformer', 'tabpfn']] + \
                 [('mlp', 'resnet'), ('mlp', 'ft_transformer')]
 

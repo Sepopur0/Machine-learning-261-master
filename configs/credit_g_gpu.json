@@ -17,6 +17,9 @@
   "seed": 0,
   "device": "cuda",
   "train_sizes": [
+    100,
+    200,
+    500,
     null
   ],
   "tuning_mode": "first_split",

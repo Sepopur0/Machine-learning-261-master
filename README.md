@@ -1,5 +1,28 @@
 # Thực nghiệm dữ liệu bảng — phần A và B
 
+## Notebook Colab
+
+Dùng GPU (T4 trở lên). Notebook clone repo vào `/content/drive/MyDrive/ml261/`: A và C dùng chung `Machine-learning-261-master`, B dùng `...-B`, notebook chung dùng `...-ALL`. Không chạy đồng thời hai notebook trên cùng một bản clone. Tất cả có thể chạy lại: lần chạy trước còn dang dở thì tự tiếp tục (`[resume]`).
+
+| Notebook | Làm gì | Ghi kết quả vào | Ghi báo cáo vào |
+|---|---|---|---|
+| `notebooks/part_b_colab.ipynb` | B: GBDT credit-g, House (learning curve, ensemble, review) | `results/part_b/` | `report/part_b/house/` |
+| `notebooks/part_a_colab.ipynb` | A: MLP/ResNet/FT-T và TabPFN trên credit-g; cần `results/part_b/credit_g` (chạy B trước) cho mục 9 Aggregate và 10 Learning curve | `results/part_a/credit_g/` | `report/part_a/credit_g/` (`aggregate_full_roc_auc.*`, `learning_curve_roc_auc.*`) |
+| `notebooks/part_c_colab.ipynb` | C: Students (GBDT, DL, TabPFN, 4 biến thể), thống kê, SHAP; mục thống kê dùng kết quả A và B nếu đã có | `results/part_c/` | `report/part_c/` |
+| `notebooks/all_colab.ipynb` | Chạy cả A, B, C từ đầu đến cuối trong một phiên, rồi thống kê và báo cáo | `results/all/` | `report/all/` |
+
+### `all_colab.ipynb`
+
+- Không cần chạy ba notebook kia trước. Notebook sao chép các config trong `configs/` sang `configs/all/` và chỉ đổi `out` thành `results/all/<tên>`, nên không đụng vào `results/part_*`. Bộ chia dữ liệu `splits/` dùng chung nên giao thức giống hệt lúc chạy riêng.
+- Thứ tự: kiểm tra giao thức A/B, hồ sơ dataset, B (credit-g GBDT, House, ensemble), A (DL, TabPFN), C (Students chính, 4 biến thể), rồi báo cáo.
+- Báo cáo trong `report/all/`: `dataset_profile/` (bảng thuộc tính), `main/` (mean ± std, kiểm định cặp Wilcoxon và corrected t có hiệu chỉnh Holm, hạng trung bình, learning curve, khoảng cách DL so với GBDT theo kích thước), `gap_vs_size.png`, `tabpfn_vs_gbdt.csv`, `variants_*/` và `variants_all.csv` (tính không đồng nhất của đặc trưng), `timing.csv`, `house_b/` (ensemble, TabPFN bagging, bảng so sánh định sẵn), `credit_g/` (gộp A và B), `explain/` (SHAP).
+- Thời gian tính toán ước lượng khoảng 2 giờ trên T4 (không kể tải dữ liệu và trọng số TabPFN). Lỗi ở bất kỳ bước nào làm notebook dừng ngay; chạy lại từ đầu sẽ bỏ qua phần đã xong.
+- Cả ba dataset đều có learning curve cho DL và GBDT. `configs/credit_g_gpu.json` chạy các mức 100/200/500/full giống `credit_g_dl.json`. Nếu `results/part_b/credit_g` đã chạy bản cũ (chỉ full) thì xoá thư mục đó rồi chạy lại B (khoảng vài phút), vì manifest sẽ báo "Manifest changed".
+
+### Thiết bị
+
+Các config đều dùng `"device": "cuda"`. XGBoost và CatBoost chạy trên GPU; LightGBM luôn chạy CPU (bản pip không có CUDA). Optuna, tiền xử lý, SHAP và kiểm định thống kê chạy CPU.
+
 ## Phần B — GBDT và House Sales
 
 **Người làm phần C đọc trước:** [Ghi chú bàn giao B → C](HANDOFF_B_TO_C.md).

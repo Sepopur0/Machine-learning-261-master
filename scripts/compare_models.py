@@ -34,10 +34,13 @@ def plot_full(summary, dataset, metric, out):
     d = summary[(summary.dataset == dataset) & (summary.metric == metric)].copy()
     d = d.sort_values('mean', ascending=C.lower_is_better(metric))
     fig, ax = plt.subplots(figsize=(7, 0.45 * len(d) + 1.2))
-    ax.barh(d.display, d['mean'], xerr=d['std'], color='#4C78A8', capsize=3)
+    ax.barh(d.display, d['mean'], xerr=d['std'], capsize=3,
+            color=[C.MODEL_COLORS.get(m, C.NEUTRAL_COLOR) for m in d.model])
+    for y, (m, s) in enumerate(zip(d['mean'], d['std'])):
+        ax.text(m + s + 0.001, y, f'{m:.4f}', va='center', fontsize=8)
     ax.invert_yaxis()
     lo, hi = (d['mean'] - d['std']).min(), (d['mean'] + d['std']).max()
-    pad = (hi - lo) * 0.15 or 0.01
+    pad = (hi - lo) * 0.35 or 0.01
     ax.set_xlim(lo - pad, hi + pad)
     ax.set_xlabel(f'{metric} (mean ± std)' + ('  — thấp hơn là tốt hơn' if C.lower_is_better(metric) else '  — cao hơn là tốt hơn'))
     ax.set_title(dataset)
@@ -55,7 +58,8 @@ def plot_curve(df, dataset, metric, out):
     fig, ax = plt.subplots(figsize=(7, 4.5))
     for model, h in g.groupby('model'):
         h = h.sort_values('n')
-        ax.errorbar(h.n, h['mean'], yerr=h['std'].fillna(0), marker='o', capsize=2, label=display_name(model))
+        ax.errorbar(h.n, h['mean'], yerr=h['std'].fillna(0), marker='o', capsize=2, label=display_name(model),
+                    color=C.MODEL_COLORS.get(model, C.NEUTRAL_COLOR), linestyle='-' if model in C.MODEL_COLORS else ':')
     ax.set_xscale('log')
     ax.set_xlabel('Số mẫu train (gồm validation)')
     ax.set_ylabel(metric)

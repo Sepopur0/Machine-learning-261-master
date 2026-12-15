@@ -142,13 +142,16 @@ def test_corrected_t_ratio_is_independent_of_record_order():
 B_ROOT = REPO / 'results' / 'part_b' / 'house_final'
 
 
-@pytest.mark.skipif(not (B_ROOT / 'results.csv').exists() or not (REPO / 'report/part_b/house/all_pairs_exploratory.csv').exists(),
-                    reason='Không có kết quả House của B')
-def test_wilcoxon_matches_part_b_house():
+@pytest.mark.skipif(not (B_ROOT / 'results.csv').exists(), reason='Không có kết quả House của B')
+def test_wilcoxon_matches_part_b_house(tmp_path):
+    import subprocess, sys
+    # Tạo lại báo cáo B từ chính kết quả hiện tại (báo cáo đã commit có thể là của lần chạy cũ).
+    subprocess.run([sys.executable, str(REPO / 'scripts/summarize_b.py'), '--root', str(B_ROOT),
+                    '--out', str(tmp_path)], check=True, capture_output=True)
     df = C.load_results([B_ROOT])
     mine = C.paired_comparisons(df, 'house_sales', 'rmse', 'full',
                                 pairs=[('catboost', 'tabpfn'), ('catboost', 'lightgbm'), ('mlp', 'ft_transformer')])
-    b = pd.read_csv(REPO / 'report/part_b/house/all_pairs_exploratory.csv')
+    b = pd.read_csv(tmp_path / 'all_pairs_exploratory.csv')
     for _, r in mine.iterrows():
         m = b[((b.model_a == r.model_a) & (b.model_b == r.model_b)) | ((b.model_a == r.model_b) & (b.model_b == r.model_a))].iloc[0]
         assert r.wilcoxon_p == pytest.approx(m.wilcoxon_p, rel=1e-9)
