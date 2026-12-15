@@ -1,0 +1,34 @@
+{
+  "dataset": "students",
+  "model": "resnet",
+  "run_id": 0,
+  "n_train": 3539,
+  "n_fit": 2831,
+  "n_val": 708,
+  "n_test": 885,
+  "params": {
+    "n_blocks": 4,
+    "d_main": 64,
+    "d_hidden_factor": 1.648268486741129,
+    "dropout_hidden": 0.4881372273881209,
+    "dropout_out": 0.0018690765613769587,
+    "lr": 0.00032060089083377,
+    "weight_decay": 2.015461920821697e-05,
+    "num_prep": "standard",
+    "max_epochs": 100,
+    "patience": 16,
+    "batch_size": 128
+  },
+  "metrics": {
+    "accuracy": 0.7740112994350282,
+    "log_loss": 0.5611401348068886,
+    "macro_f1": 0.7113590390931694,
+    "roc_auc_ovr": 0.889908290151558
+  },
+  "train_time": 5.993579124000007,
+  "infer_time": 0.01873351599988382,
+  "tune_time": 81.63567394900019,
+  "actual_fit_samples": 2831,
+  "device": "cuda",
+  "best_iteration": null
+}

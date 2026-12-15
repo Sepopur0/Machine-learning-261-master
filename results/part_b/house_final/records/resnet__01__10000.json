@@ -1,0 +1,36 @@
+{
+  "dataset": "house_sales",
+  "model": "resnet",
+  "run_id": 1,
+  "n_train": 10000,
+  "n_fit": 8000,
+  "n_val": 2000,
+  "n_test": 4323,
+  "params": {
+    "n_blocks": 4,
+    "d_main": 64,
+    "d_hidden_factor": 2.7851561926187207,
+    "dropout_hidden": 0.2649086810964108,
+    "dropout_out": 0.12564222856699628,
+    "lr": 0.00046861447412211636,
+    "weight_decay": 7.371541189991012e-05,
+    "num_prep": "quantile",
+    "max_epochs": 50,
+    "patience": 12,
+    "batch_size": 256
+  },
+  "metrics": {
+    "rmse": 0.18154546103866673,
+    "mae_log": 0.13202313437039198,
+    "r2_log": 0.8876606345150129,
+    "rmse_raw": 132324.10246464887,
+    "mae_raw": 74864.54555645229,
+    "r2_raw": 0.8960346725349195
+  },
+  "train_time": 7.58421779199989,
+  "infer_time": 0.03398775599998771,
+  "tune_time": 209.31554156800053,
+  "actual_fit_samples": 8000,
+  "device": "cuda",
+  "best_iteration": null
+}

@@ -1,0 +1,23 @@
+{
+  "params": {
+    "n_blocks": 4,
+    "d_main": 64,
+    "d_hidden_factor": 1.648268486741129,
+    "dropout_hidden": 0.4881372273881209,
+    "dropout_out": 0.0018690765613769587,
+    "lr": 0.00032060089083377,
+    "weight_decay": 2.015461920821697e-05,
+    "num_prep": "standard",
+    "max_epochs": 100,
+    "patience": 16,
+    "batch_size": 128
+  },
+  "score": 0.5757894083123807,
+  "seconds": 81.63567394900019,
+  "scheduling": {
+    "workers": 1,
+    "remaining_trials": 20,
+    "remaining_wall_seconds": 81.90161042399995
+  },
+  "timing_note": "seconds sums individual trial durations; scheduling records elapsed time for the resumed segment"
+}

@@ -1,0 +1,16 @@
+{
+  "params": {
+    "n_layers": 3,
+    "d_hidden": 64,
+    "dropout": 0.47880186968294547,
+    "d_emb": 16,
+    "lr": 0.00027701920900153747,
+    "weight_decay": 0.00026269032254946044,
+    "num_prep": "quantile",
+    "max_epochs": 200,
+    "patience": 16,
+    "batch_size": 128
+  },
+  "score": 0.48240716715620113,
+  "seconds": 1.4818420470000433
+}

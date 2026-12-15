@@ -1,0 +1,28 @@
+{
+  "dataset": "house_sales",
+  "model": "tabpfn",
+  "run_id": 7,
+  "n_train": 17290,
+  "n_fit": 13832,
+  "n_val": 3458,
+  "n_test": 4323,
+  "params": {
+    "max_train": 1000,
+    "n_bags": 3,
+    "model_version": "v2"
+  },
+  "metrics": {
+    "rmse": 0.1686207816446624,
+    "mae_log": 0.12287719673625815,
+    "r2_log": 0.8951327155825705,
+    "rmse_raw": 117088.20098847637,
+    "mae_raw": 66360.11297716197,
+    "r2_raw": 0.8891661964322726
+  },
+  "train_time": 0.3503193950000423,
+  "infer_time": 1.5342606959998193,
+  "tune_time": 0.0,
+  "actual_fit_samples": 1000,
+  "device": "cuda",
+  "best_iteration": null
+}

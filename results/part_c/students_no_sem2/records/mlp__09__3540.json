@@ -1,0 +1,33 @@
+{
+  "dataset": "students",
+  "model": "mlp",
+  "run_id": 9,
+  "n_train": 3540,
+  "n_fit": 2832,
+  "n_val": 708,
+  "n_test": 884,
+  "params": {
+    "n_layers": 1,
+    "d_hidden": 32,
+    "dropout": 0.10927933781303911,
+    "d_emb": 4,
+    "lr": 0.0004909048017047023,
+    "weight_decay": 3.1646744413349108e-06,
+    "num_prep": "quantile",
+    "max_epochs": 100,
+    "patience": 16,
+    "batch_size": 128
+  },
+  "metrics": {
+    "accuracy": 0.7364253393665159,
+    "log_loss": 0.6535857960535093,
+    "macro_f1": 0.655204102176774,
+    "roc_auc_ovr": 0.8568135273701739
+  },
+  "train_time": 7.157089395000185,
+  "infer_time": 0.023567487000036635,
+  "tune_time": 85.39541711999664,
+  "actual_fit_samples": 2832,
+  "device": "cuda",
+  "best_iteration": null
+}

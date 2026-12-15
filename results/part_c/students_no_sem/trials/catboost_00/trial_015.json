@@ -1,0 +1,15 @@
+{
+  "params": {
+    "learning_rate": 0.12715612511524726,
+    "depth": 4,
+    "l2_leaf_reg": 1.20309815095755,
+    "random_strength": 0.7230768921764459,
+    "bagging_temperature": 0.5508018572128239,
+    "border_count": 32,
+    "n_estimators": 1000,
+    "patience": 16,
+    "n_jobs": 2
+  },
+  "score": 0.776019361405548,
+  "seconds": 1.0223014579996743
+}

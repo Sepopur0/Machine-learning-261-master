@@ -1,0 +1,33 @@
+{
+  "dataset": "students",
+  "model": "lightgbm",
+  "run_id": 9,
+  "n_train": 3540,
+  "n_fit": 2832,
+  "n_val": 708,
+  "n_test": 884,
+  "params": {
+    "learning_rate": 0.03487852712623489,
+    "subsample": 0.8881297973768632,
+    "colsample_bytree": 0.6000457499269379,
+    "reg_alpha": 0.0001307157768930744,
+    "reg_lambda": 0.00386387940515873,
+    "num_leaves": 19,
+    "min_child_samples": 19,
+    "n_estimators": 1000,
+    "patience": 16,
+    "n_jobs": 2
+  },
+  "metrics": {
+    "accuracy": 0.7816742081447964,
+    "log_loss": 0.5501705973540509,
+    "macro_f1": 0.7130878721105193,
+    "roc_auc_ovr": 0.8912060229830318
+  },
+  "train_time": 0.4511665919999359,
+  "infer_time": 0.03884495500005869,
+  "tune_time": 14.00531374499974,
+  "actual_fit_samples": 2832,
+  "device": "cuda",
+  "best_iteration": 155
+}

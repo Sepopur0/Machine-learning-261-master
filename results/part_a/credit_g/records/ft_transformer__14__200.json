@@ -1,0 +1,33 @@
+{
+  "dataset": "credit_g",
+  "model": "ft_transformer",
+  "run_id": 14,
+  "n_train": 200,
+  "n_fit": 160,
+  "n_val": 40,
+  "n_test": 200,
+  "params": {
+    "n_blocks": 1,
+    "d_token": 32,
+    "attn_dropout": 0.13257862530837258,
+    "ffn_dropout": 0.03319982600275715,
+    "lr": 0.00022077717023317366,
+    "weight_decay": 0.0002628944359143563,
+    "num_prep": "standard",
+    "max_epochs": 200,
+    "patience": 16,
+    "batch_size": 128
+  },
+  "metrics": {
+    "accuracy": 0.69,
+    "log_loss": 0.6176996871518314,
+    "roc_auc": 0.6702380952380953,
+    "f1": 0.29545454545454547
+  },
+  "train_time": 1.9679861960000835,
+  "infer_time": 0.012008285999968393,
+  "tune_time": 70.93903748299999,
+  "actual_fit_samples": 160,
+  "device": "cuda",
+  "best_iteration": null
+}

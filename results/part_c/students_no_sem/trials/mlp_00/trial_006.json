@@ -1,0 +1,16 @@
+{
+  "params": {
+    "n_layers": 4,
+    "d_hidden": 64,
+    "dropout": 0.2975260321031201,
+    "d_emb": 4,
+    "lr": 0.0017580809350683376,
+    "weight_decay": 2.0626440024317546e-05,
+    "num_prep": "standard",
+    "max_epochs": 100,
+    "patience": 16,
+    "batch_size": 128
+  },
+  "score": 0.8190529859791915,
+  "seconds": 2.503771752999455
+}

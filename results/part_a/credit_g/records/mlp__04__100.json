@@ -1,0 +1,33 @@
+{
+  "dataset": "credit_g",
+  "model": "mlp",
+  "run_id": 4,
+  "n_train": 100,
+  "n_fit": 80,
+  "n_val": 20,
+  "n_test": 200,
+  "params": {
+    "n_layers": 1,
+    "d_hidden": 64,
+    "dropout": 0.11154047084564439,
+    "d_emb": 4,
+    "lr": 0.007621171250497002,
+    "weight_decay": 4.9095777344953296e-05,
+    "num_prep": "quantile",
+    "max_epochs": 200,
+    "patience": 16,
+    "batch_size": 128
+  },
+  "metrics": {
+    "accuracy": 0.71,
+    "log_loss": 0.566128105062225,
+    "roc_auc": 0.6914285714285714,
+    "f1": 0.06451612903225806
+  },
+  "train_time": 0.12219489300002806,
+  "infer_time": 0.013802122000015515,
+  "tune_time": 23.950889179000114,
+  "actual_fit_samples": 80,
+  "device": "cuda",
+  "best_iteration": null
+}

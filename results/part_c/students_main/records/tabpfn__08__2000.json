@@ -1,0 +1,26 @@
+{
+  "dataset": "students",
+  "model": "tabpfn",
+  "run_id": 8,
+  "n_train": 2000,
+  "n_fit": 1600,
+  "n_val": 400,
+  "n_test": 885,
+  "params": {
+    "max_train": 10000,
+    "n_bags": 3,
+    "model_version": "v2"
+  },
+  "metrics": {
+    "accuracy": 0.7807909604519774,
+    "log_loss": 0.530528000258958,
+    "macro_f1": 0.702410681489317,
+    "roc_auc_ovr": 0.8985629764751328
+  },
+  "train_time": 0.9240824849998717,
+  "infer_time": 1.207908641999893,
+  "tune_time": 0.0,
+  "actual_fit_samples": 1600,
+  "device": "cuda",
+  "best_iteration": null
+}

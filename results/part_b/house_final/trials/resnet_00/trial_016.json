@@ -1,0 +1,17 @@
+{
+  "params": {
+    "n_blocks": 1,
+    "d_main": 64,
+    "d_hidden_factor": 1.6692428250738662,
+    "dropout_hidden": 0.34436308091067824,
+    "dropout_out": 0.04911942750026976,
+    "lr": 0.00013824509574177668,
+    "weight_decay": 0.0006653230668131552,
+    "num_prep": "standard",
+    "max_epochs": 50,
+    "patience": 12,
+    "batch_size": 256
+  },
+  "score": 0.1932402245867954,
+  "seconds": 7.745731864999925
+}

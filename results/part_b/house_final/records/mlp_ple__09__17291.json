@@ -1,0 +1,37 @@
+{
+  "dataset": "house_sales",
+  "model": "mlp_ple",
+  "run_id": 9,
+  "n_train": 17291,
+  "n_fit": 13833,
+  "n_val": 3458,
+  "n_test": 4322,
+  "params": {
+    "n_layers": 1,
+    "d_hidden": 256,
+    "dropout": 0.26924793520521684,
+    "d_emb": 4,
+    "lr": 0.0009994590426751937,
+    "weight_decay": 0.0001090661513591819,
+    "num_prep": "standard",
+    "n_bins": 32,
+    "d_num_emb": 8,
+    "max_epochs": 50,
+    "patience": 12,
+    "batch_size": 256
+  },
+  "metrics": {
+    "rmse": 0.17148490924764018,
+    "mae_log": 0.12269496550628342,
+    "r2_log": 0.8952254492371993,
+    "rmse_raw": 124951.83865990698,
+    "mae_raw": 67557.92502111972,
+    "r2_raw": 0.8909773485557533
+  },
+  "train_time": 7.187935179000306,
+  "infer_time": 0.010799922999922273,
+  "tune_time": 150.34550359299965,
+  "actual_fit_samples": 13833,
+  "device": "cuda",
+  "best_iteration": null
+}
