@@ -11,7 +11,7 @@
     "tabpfn",
     "tabpfn_bagging"
   ],
-  "out": "results/part_b/house_final_cuda",
+  "out": "results/part_b/house_final",
   "n_trials": 20,
   "n_splits": 5,
   "n_repeats": 2,
