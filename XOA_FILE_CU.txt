@@ -1,1 +1,0 @@
-Xoá các file cũ sau trong repo (đã đổi tên): configs/credit_g_cpu.json, configs/house_cpu.json, configs/house_cpu_aux.json, configs/house_tabpfn_cpu.json
