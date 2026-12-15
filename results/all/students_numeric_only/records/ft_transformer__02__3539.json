@@ -1,0 +1,33 @@
+{
+  "dataset": "students",
+  "model": "ft_transformer",
+  "run_id": 2,
+  "n_train": 3539,
+  "n_fit": 2831,
+  "n_val": 708,
+  "n_test": 885,
+  "params": {
+    "n_blocks": 2,
+    "d_token": 64,
+    "attn_dropout": 0.1681471208349956,
+    "ffn_dropout": 0.13213392840154967,
+    "lr": 2.56623998836808e-05,
+    "weight_decay": 7.207968815585904e-05,
+    "num_prep": "standard",
+    "max_epochs": 100,
+    "patience": 16,
+    "batch_size": 128
+  },
+  "metrics": {
+    "accuracy": 0.7310734463276836,
+    "log_loss": 0.6372000617791146,
+    "macro_f1": 0.6469514715525065,
+    "roc_auc_ovr": 0.8562112726294888
+  },
+  "train_time": 15.728784027999609,
+  "infer_time": 0.0069569240004057065,
+  "tune_time": 190.73794830600036,
+  "actual_fit_samples": 2831,
+  "device": "cuda",
+  "best_iteration": null
+}

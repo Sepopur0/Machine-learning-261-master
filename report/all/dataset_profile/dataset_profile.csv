@@ -1,0 +1,4 @@
+dataset,task,n_samples,n_features,n_numeric,n_categorical,pct_categorical,max_cardinality,mean_abs_skew_numeric,pct_missing,n_classes,minority_pct
+credit_g,binary,1000,20,7,13,65.0,10,1.1500699623872632,0.0,2.0,30.0
+students,multiclass,4424,36,19,17,47.22222222222222,46,1.9785051762990875,0.0,3.0,17.94755877034358
+house_sales,regression,21613,17,15,2,11.764705882352942,2,2.5257379120382693,0.0,,

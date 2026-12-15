@@ -1,0 +1,16 @@
+{
+  "params": {
+    "n_blocks": 1,
+    "d_token": 128,
+    "attn_dropout": 0.168081441835091,
+    "ffn_dropout": 0.19417083926711298,
+    "lr": 1.0606244371253567e-05,
+    "weight_decay": 2.8981097099160237e-05,
+    "num_prep": "standard",
+    "max_epochs": 100,
+    "patience": 16,
+    "batch_size": 128
+  },
+  "score": 0.6118221222631903,
+  "seconds": 14.563010426000801
+}

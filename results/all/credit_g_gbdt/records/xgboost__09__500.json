@@ -1,0 +1,33 @@
+{
+  "dataset": "credit_g",
+  "model": "xgboost",
+  "run_id": 9,
+  "n_train": 500,
+  "n_fit": 400,
+  "n_val": 100,
+  "n_test": 200,
+  "params": {
+    "learning_rate": 0.036918363845644994,
+    "subsample": 0.6103704927311565,
+    "colsample_bytree": 0.8198649911514837,
+    "reg_alpha": 0.001114953482424667,
+    "reg_lambda": 0.04802542406217437,
+    "max_depth": 4,
+    "min_child_weight": 1.8460948529539503,
+    "n_estimators": 1000,
+    "patience": 16,
+    "n_jobs": 2
+  },
+  "metrics": {
+    "accuracy": 0.73,
+    "log_loss": 0.5198052122222648,
+    "roc_auc": 0.7589285714285714,
+    "f1": 0.4375
+  },
+  "train_time": 0.133311692999996,
+  "infer_time": 0.01252423099998623,
+  "tune_time": 5.206131956999911,
+  "actual_fit_samples": 400,
+  "device": "cuda",
+  "best_iteration": 62
+}

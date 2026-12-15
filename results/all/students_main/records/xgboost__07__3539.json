@@ -1,0 +1,33 @@
+{
+  "dataset": "students",
+  "model": "xgboost",
+  "run_id": 7,
+  "n_train": 3539,
+  "n_fit": 2831,
+  "n_val": 708,
+  "n_test": 885,
+  "params": {
+    "learning_rate": 0.010315661564218825,
+    "subsample": 0.8007498368594955,
+    "colsample_bytree": 0.7983093172536584,
+    "reg_alpha": 8.645830215348193e-06,
+    "reg_lambda": 0.0037020675751329303,
+    "max_depth": 4,
+    "min_child_weight": 3.5034158969451834,
+    "n_estimators": 1000,
+    "patience": 16,
+    "n_jobs": 2
+  },
+  "metrics": {
+    "accuracy": 0.792090395480226,
+    "log_loss": 0.5214003576763085,
+    "macro_f1": 0.7241483725728542,
+    "roc_auc_ovr": 0.907276986994269
+  },
+  "train_time": 2.807389074999719,
+  "infer_time": 0.09783961099992666,
+  "tune_time": 23.1852751739998,
+  "actual_fit_samples": 2831,
+  "device": "cuda",
+  "best_iteration": 924
+}

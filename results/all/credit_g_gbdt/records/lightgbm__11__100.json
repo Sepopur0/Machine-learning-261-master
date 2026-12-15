@@ -1,0 +1,33 @@
+{
+  "dataset": "credit_g",
+  "model": "lightgbm",
+  "run_id": 11,
+  "n_train": 100,
+  "n_fit": 80,
+  "n_val": 20,
+  "n_test": 200,
+  "params": {
+    "learning_rate": 0.1450901196838597,
+    "subsample": 0.7327919221204708,
+    "colsample_bytree": 0.9284916492231328,
+    "reg_alpha": 1.9582871767433117e-06,
+    "reg_lambda": 0.0026954216958315694,
+    "num_leaves": 44,
+    "min_child_samples": 37,
+    "n_estimators": 1000,
+    "patience": 16,
+    "n_jobs": 2
+  },
+  "metrics": {
+    "accuracy": 0.7,
+    "log_loss": 0.6124037912838932,
+    "roc_auc": 0.5,
+    "f1": 0.0
+  },
+  "train_time": 0.02716125999995711,
+  "infer_time": 0.009818369999948118,
+  "tune_time": 3.7449590809999904,
+  "actual_fit_samples": 80,
+  "device": "cuda",
+  "best_iteration": 1
+}

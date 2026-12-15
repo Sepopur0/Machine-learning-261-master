@@ -1,0 +1,22 @@
+{
+  "params": {
+    "n_layers": 1,
+    "d_hidden": 32,
+    "dropout": 0.10927933781303911,
+    "d_emb": 4,
+    "lr": 0.0004909048017047023,
+    "weight_decay": 3.1646744413349108e-06,
+    "num_prep": "quantile",
+    "max_epochs": 100,
+    "patience": 16,
+    "batch_size": 128
+  },
+  "score": 0.6355498569940046,
+  "seconds": 85.40188119400136,
+  "scheduling": {
+    "workers": 1,
+    "remaining_trials": 20,
+    "remaining_wall_seconds": 85.64937094400011
+  },
+  "timing_note": "seconds sums individual trial durations; scheduling records elapsed time for the resumed segment"
+}

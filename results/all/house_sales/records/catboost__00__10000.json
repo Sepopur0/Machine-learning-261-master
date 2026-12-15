@@ -1,0 +1,34 @@
+{
+  "dataset": "house_sales",
+  "model": "catboost",
+  "run_id": 0,
+  "n_train": 10000,
+  "n_fit": 8000,
+  "n_val": 2000,
+  "n_test": 4323,
+  "params": {
+    "learning_rate": 0.03487852712623489,
+    "depth": 7,
+    "l2_leaf_reg": 1.000389087004001,
+    "random_strength": 0.6046651452636795,
+    "bagging_temperature": 0.2935117816342261,
+    "border_count": 128,
+    "n_estimators": 1000,
+    "patience": 12,
+    "n_jobs": 2
+  },
+  "metrics": {
+    "rmse": 0.17610008713400135,
+    "mae_log": 0.12671755984702807,
+    "r2_log": 0.8840981463863096,
+    "rmse_raw": 120887.07427606142,
+    "mae_raw": 68896.52150408109,
+    "r2_raw": 0.8771177253099355
+  },
+  "train_time": 4.790282810999997,
+  "infer_time": 0.016455837999956202,
+  "tune_time": 145.62895173599998,
+  "actual_fit_samples": 8000,
+  "device": "cuda",
+  "best_iteration": 502
+}

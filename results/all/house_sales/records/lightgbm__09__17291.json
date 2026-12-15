@@ -1,0 +1,35 @@
+{
+  "dataset": "house_sales",
+  "model": "lightgbm",
+  "run_id": 9,
+  "n_train": 17291,
+  "n_fit": 13833,
+  "n_val": 3458,
+  "n_test": 4322,
+  "params": {
+    "learning_rate": 0.015869764502934387,
+    "subsample": 0.896019878606162,
+    "colsample_bytree": 0.7053260060740538,
+    "reg_alpha": 0.005447230509958058,
+    "reg_lambda": 0.0011436676847492325,
+    "num_leaves": 60,
+    "min_child_samples": 55,
+    "n_estimators": 1000,
+    "patience": 12,
+    "n_jobs": 2
+  },
+  "metrics": {
+    "rmse": 0.1701148230868942,
+    "mae_log": 0.12028848684287294,
+    "r2_log": 0.8968929628684112,
+    "rmse_raw": 120030.38263255086,
+    "mae_raw": 66491.20296314872,
+    "r2_raw": 0.8993963312128275
+  },
+  "train_time": 1.7984945080002035,
+  "infer_time": 0.29086301999996067,
+  "tune_time": 23.913720441000123,
+  "actual_fit_samples": 13833,
+  "device": "cuda",
+  "best_iteration": 650
+}

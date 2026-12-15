@@ -1,0 +1,26 @@
+{
+  "dataset": "credit_g",
+  "model": "tabpfn",
+  "run_id": 2,
+  "n_train": 800,
+  "n_fit": 640,
+  "n_val": 160,
+  "n_test": 200,
+  "params": {
+    "max_train": 10000,
+    "n_bags": 3,
+    "model_version": "v2"
+  },
+  "metrics": {
+    "accuracy": 0.73,
+    "log_loss": 0.5071834863263264,
+    "roc_auc": 0.7729761904761905,
+    "f1": 0.4375
+  },
+  "train_time": 0.17360752900003718,
+  "infer_time": 0.25133184700007405,
+  "tune_time": 0.0,
+  "actual_fit_samples": 640,
+  "device": "cuda",
+  "best_iteration": null
+}

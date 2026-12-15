@@ -1,0 +1,21 @@
+{
+  "params": {
+    "learning_rate": 0.18119025126885316,
+    "depth": 6,
+    "l2_leaf_reg": 27.338377883916394,
+    "random_strength": 1.4296319873487293,
+    "bagging_temperature": 1.3954576491945416,
+    "border_count": 64,
+    "n_estimators": 1000,
+    "patience": 16,
+    "n_jobs": 2
+  },
+  "score": 0.46840929485649313,
+  "seconds": 143.12403469099985,
+  "scheduling": {
+    "workers": 1,
+    "remaining_trials": 20,
+    "remaining_wall_seconds": 143.36722729000002
+  },
+  "timing_note": "seconds sums individual trial durations; scheduling records elapsed time for the resumed segment"
+}

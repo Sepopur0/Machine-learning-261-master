@@ -1,0 +1,8 @@
+model,credit_g,house_sales,students,average_rank
+xgboost,2.0,2.0,2.0,2.0
+tabpfn,1.0,6.0,1.0,2.6666666666666665
+lightgbm,5.0,1.0,3.0,3.0
+catboost,4.0,4.0,4.0,4.0
+resnet,6.0,5.0,5.0,5.333333333333333
+mlp,3.0,7.0,6.0,5.333333333333333
+ft_transformer,7.0,3.0,7.0,5.666666666666667

@@ -1,0 +1,294 @@
+{
+  "complete": true,
+  "coverage": [
+    {
+      "model": "xgboost",
+      "train_size": "1000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "xgboost",
+      "train_size": "2000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "xgboost",
+      "train_size": "5000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "xgboost",
+      "train_size": "10000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "xgboost",
+      "train_size": "full",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "lightgbm",
+      "train_size": "1000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "lightgbm",
+      "train_size": "2000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "lightgbm",
+      "train_size": "5000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "lightgbm",
+      "train_size": "10000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "lightgbm",
+      "train_size": "full",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "catboost",
+      "train_size": "1000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "catboost",
+      "train_size": "2000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "catboost",
+      "train_size": "5000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "catboost",
+      "train_size": "10000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "catboost",
+      "train_size": "full",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "mlp",
+      "train_size": "1000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "mlp",
+      "train_size": "2000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "mlp",
+      "train_size": "5000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "mlp",
+      "train_size": "10000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "mlp",
+      "train_size": "full",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "resnet",
+      "train_size": "1000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "resnet",
+      "train_size": "2000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "resnet",
+      "train_size": "5000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "resnet",
+      "train_size": "10000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "resnet",
+      "train_size": "full",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "ft_transformer",
+      "train_size": "1000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "ft_transformer",
+      "train_size": "2000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "ft_transformer",
+      "train_size": "5000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "ft_transformer",
+      "train_size": "10000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "ft_transformer",
+      "train_size": "full",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "mlp_ple",
+      "train_size": "1000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "mlp_ple",
+      "train_size": "2000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "mlp_ple",
+      "train_size": "5000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "mlp_ple",
+      "train_size": "10000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "mlp_ple",
+      "train_size": "full",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "tabpfn",
+      "train_size": "1000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "tabpfn",
+      "train_size": "2000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "tabpfn",
+      "train_size": "5000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "tabpfn",
+      "train_size": "10000",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "tabpfn",
+      "train_size": "full",
+      "completed": 10,
+      "expected": 10
+    },
+    {
+      "model": "tabpfn_bagging",
+      "train_size": "full",
+      "completed": 10,
+      "expected": 10
+    }
+  ],
+  "config": {
+    "dataset": "house_sales",
+    "models": [
+      "xgboost",
+      "lightgbm",
+      "catboost",
+      "mlp",
+      "resnet",
+      "ft_transformer",
+      "mlp_ple",
+      "tabpfn",
+      "tabpfn_bagging"
+    ],
+    "out": "results/all/house_sales",
+    "n_trials": 20,
+    "n_splits": 5,
+    "n_repeats": 2,
+    "max_epochs": 50,
+    "n_estimators": 1000,
+    "patience": 12,
+    "batch_size": 256,
+    "threads": 2,
+    "seed": 0,
+    "device": "cuda",
+    "train_sizes": [
+      1000,
+      2000,
+      5000,
+      10000,
+      null
+    ],
+    "tuning_mode": "first_split",
+    "split_dir": "splits",
+    "house_source_scale": "log",
+    "val_fraction": 0.2,
+    "tabpfn_max_train": 1000,
+    "n_bags": 3,
+    "train_sizes_by_model": {
+      "tabpfn_bagging": [
+        null
+      ]
+    }
+  }
+}

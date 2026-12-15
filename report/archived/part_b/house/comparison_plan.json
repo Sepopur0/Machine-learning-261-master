@@ -1,0 +1,44 @@
+{
+  "purpose": "Method contrasts from the approved scope; exploratory, not preregistered before data collection",
+  "family_size": 9,
+  "pairs": [
+    {
+      "model_a": "catboost",
+      "model_b": "ensemble_mean__catboost+ft_transformer+mlp_ple"
+    },
+    {
+      "model_a": "catboost",
+      "model_b": "ensemble_weighted__catboost+ft_transformer+mlp_ple"
+    },
+    {
+      "model_a": "catboost",
+      "model_b": "ft_transformer"
+    },
+    {
+      "model_a": "catboost",
+      "model_b": "lightgbm"
+    },
+    {
+      "model_a": "catboost",
+      "model_b": "tabpfn"
+    },
+    {
+      "model_a": "catboost",
+      "model_b": "xgboost"
+    },
+    {
+      "model_a": "ft_transformer",
+      "model_b": "mlp"
+    },
+    {
+      "model_a": "mlp",
+      "model_b": "mlp_ple"
+    },
+    {
+      "model_a": "tabpfn",
+      "model_b": "tabpfn_bagging"
+    }
+  ],
+  "all_pairs_family_size": 55,
+  "adjustment": "Holm applied separately to the planned family and to the all-pairs diagnostic family"
+}

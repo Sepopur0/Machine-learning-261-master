@@ -1,0 +1,53 @@
+{
+  "config": {
+    "dataset": "students",
+    "models": [
+      "catboost",
+      "mlp",
+      "ft_transformer",
+      "tabpfn"
+    ],
+    "out": "results/all/students_no_sem",
+    "n_trials": 20,
+    "n_splits": 5,
+    "n_repeats": 3,
+    "max_epochs": 100,
+    "n_estimators": 1000,
+    "patience": 16,
+    "batch_size": 128,
+    "threads": 2,
+    "seed": 0,
+    "device": "cuda",
+    "tuning_mode": "first_split",
+    "split_dir": "splits",
+    "house_source_scale": "log",
+    "val_fraction": 0.2,
+    "tabpfn_max_train": 10000,
+    "n_bags": 3,
+    "train_sizes": [
+      null
+    ],
+    "drop_feature_prefixes": [
+      "Curricular_units_1st_sem",
+      "Curricular_units_2nd_sem"
+    ]
+  },
+  "fingerprint": "3705fcc7e828a8a46253724bf1191e8dd003ae5ca736533e17ffb793234136a6",
+  "environment": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python": "3.13.18",
+    "libraries": {
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.6.1",
+      "optuna": "5.1.0",
+      "torch": "2.14.1+cu130",
+      "xgboost": "3.4.1",
+      "lightgbm": "4.6.0",
+      "catboost": "1.2.10",
+      "openml": "0.15.2",
+      "tabpfn": "10.3.0"
+    }
+  }
+}

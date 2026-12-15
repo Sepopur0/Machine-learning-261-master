@@ -1,0 +1,32 @@
+{
+  "dataset": "credit_g",
+  "model": "catboost",
+  "run_id": 1,
+  "n_train": 800,
+  "n_fit": 640,
+  "n_val": 160,
+  "n_test": 200,
+  "params": {
+    "learning_rate": 0.18119025126885316,
+    "depth": 6,
+    "l2_leaf_reg": 27.338377883916394,
+    "random_strength": 1.4296319873487293,
+    "bagging_temperature": 1.3954576491945416,
+    "border_count": 64,
+    "n_estimators": 1000,
+    "patience": 16,
+    "n_jobs": 2
+  },
+  "metrics": {
+    "accuracy": 0.785,
+    "log_loss": 0.468053850514625,
+    "roc_auc": 0.8166666666666665,
+    "f1": 0.5825242718446602
+  },
+  "train_time": 3.2171466670000086,
+  "infer_time": 0.04689740399999209,
+  "tune_time": 143.12403469099985,
+  "actual_fit_samples": 640,
+  "device": "cuda",
+  "best_iteration": 77
+}

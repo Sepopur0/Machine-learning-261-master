@@ -1,0 +1,32 @@
+{
+  "dataset": "students",
+  "model": "catboost",
+  "run_id": 14,
+  "n_train": 1000,
+  "n_fit": 800,
+  "n_val": 200,
+  "n_test": 884,
+  "params": {
+    "learning_rate": 0.015869764502934387,
+    "depth": 7,
+    "l2_leaf_reg": 2.4487711815915283,
+    "random_strength": 1.0674787867605955,
+    "bagging_temperature": 0.029149924970839347,
+    "border_count": 32,
+    "n_estimators": 1000,
+    "patience": 16,
+    "n_jobs": 2
+  },
+  "metrics": {
+    "accuracy": 0.7386877828054299,
+    "log_loss": 0.6388789563854805,
+    "macro_f1": 0.6570544201868075,
+    "roc_auc_ovr": 0.857601416441719
+  },
+  "train_time": 3.1129455000000235,
+  "infer_time": 0.10133797099933872,
+  "tune_time": 73.69468307200032,
+  "actual_fit_samples": 800,
+  "device": "cuda",
+  "best_iteration": 378
+}
