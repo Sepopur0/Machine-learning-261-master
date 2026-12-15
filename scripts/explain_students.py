@@ -40,7 +40,7 @@ def main():
     best = json.loads((root / 'trials' / 'catboost_00' / 'best.json').read_text())['params']
     print('Tham số CatBoost đã tune:', best)
     from tabgbdt.models import get_model
-    model = get_model('catboost', ds.task, ds.cat_cols, best, cfg['seed'] + a.run_id, 'cpu', len(ds.classes))
+    model = get_model('catboost', ds.task, ds.cat_cols, best, cfg['seed'] + a.run_id, cfg['device'], len(ds.classes))
     model.fit(ds.X.iloc[tr], ds.y[tr], ds.X.iloc[va], ds.y[va])
     cb = model.model_
     Xte = model.prep.transform(ds.X.iloc[te])          # CatBoost native: DataFrame, cột phân loại giữ dạng chuỗi

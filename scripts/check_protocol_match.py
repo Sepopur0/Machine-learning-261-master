@@ -1,6 +1,6 @@
 """Kiểm tra cấu hình DL (phần A) khớp giao thức của GBDT (phần B) trước khi chạy.
 
-    python scripts/check_protocol_match.py configs/credit_g_cpu.json configs/credit_g_dl.json
+    python scripts/check_protocol_match.py configs/credit_g_gpu.json configs/credit_g_dl.json
 
 Các khóa dưới đây phải giống hệt nhau để so sánh công bằng và ghép cặp theo run_id.
 Khóa không so sánh: models, out, device, threads, train_sizes, n_estimators (chỉ dùng cho GBDT).

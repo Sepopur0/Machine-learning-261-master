@@ -1,7 +1,0 @@
-{
-  "status": "passed",
-  "elapsed_seconds": 5.709045083029196,
-  "n_train": 100,
-  "n_predict": 20,
-  "finite": true
-}

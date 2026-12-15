@@ -8,7 +8,7 @@ catboost_info/
 results/**/predictions/
 results/part_b/*pilot/
 results/part_b/house_main/
-results/part_b/house_cpu_aux/
+results/part_b/house_gpu_aux/
 results/part_b/house_tabpfn/
 output/
 *.pt

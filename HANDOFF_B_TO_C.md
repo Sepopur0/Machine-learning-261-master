@@ -42,7 +42,7 @@ Các mô hình/biến thể House: `xgboost`, `lightgbm`, `catboost`, `mlp`, `re
 
 Trong mỗi thư mục kết quả: `manifest.json` ghi giao thức, thiết bị, phiên bản thư viện và fingerprint; `records/` giữ từng lượt; `trials/*/best.json` và trial JSON giữ tham số, điểm validation và ngân sách tuning; `provenance/` lưu manifest nguồn của kết quả được nhập tương thích.
 
-**Chỉ dùng `house_final` làm bộ kết quả House chính thức của B.** Các thư mục `house_pilot`, `house_mps_pilot`, `house_main`, `house_cpu_aux`, `house_tabpfn` là pilot hoặc trung gian, đã được bỏ qua trong Git. Không cộng chúng vào kết quả cuối.
+**Chỉ dùng `house_final` làm bộ kết quả House chính thức của B.** Các thư mục `house_pilot`, `house_mps_pilot`, `house_main`, `house_gpu_aux`, `house_tabpfn` là pilot hoặc trung gian, đã được bỏ qua trong Git. Không cộng chúng vào kết quả cuối.
 
 ## 3. Quy ước CSV và cách ghép kết quả
 
@@ -98,7 +98,7 @@ House còn có `mae_log`, `r2_log`, `rmse_raw`, `mae_raw`, `r2_raw`; ba metric r
 - TabPFN dùng **checkpoint v2**, gói đã kiểm tra là `tabpfn==10.3.0`. Đây là hai loại phiên bản khác nhau. Trên House, tối đa **1.000 dòng fit/thành viên**; bagging dùng 3 tập con. Trục learning curve biểu thị kích thước pool trước cap, không phải TabPFN đã dùng toàn bộ pool.
 - MLP và MLP+PLE được tuning riêng với cùng số trial; đây là so sánh hai biến thể sau tuning, chưa phải ablation giữ cố định mọi siêu tham số backbone.
 - Ensemble chọn trọng số trên validation và gộp dự đoán ở thang log. Thời gian ensemble là tổng chi phí thành viên cộng kết hợp, không phải một lượt train lại độc lập.
-- House chạy CPU cho GBDT/MLP/ResNet/MLP+PLE; MPS cho FT-Transformer/TabPFN/bagging. Xem manifest khi diễn giải thời gian; không gộp thời gian từ các máy hoặc thiết bị khác nhau như cùng điều kiện.
+- Mọi cấu hình chạy `"device": "cuda"`: XGBoost và CatBoost chạy GPU, LightGBM luôn chạy CPU, các mô hình DL và TabPFN chạy GPU. Xem manifest khi diễn giải thời gian; không gộp thời gian từ các máy hoặc thiết bị khác nhau như cùng điều kiện.
 
 **Kiểm định**
 

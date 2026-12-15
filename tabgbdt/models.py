@@ -1,4 +1,4 @@
-"""CPU XGBoost, LightGBM and CatBoost with validation early stopping."""
+"""XGBoost, LightGBM and CatBoost with validation early stopping. XGBoost/CatBoost use the GPU when device is cuda; LightGBM always runs on CPU."""
 import numpy as np
 from .preprocess import TreePreprocessor
 
@@ -14,7 +14,7 @@ class GBDTModel:
         self.name, self.task, self.cat_cols = name, task, list(cat_cols)
         self.params, self.seed = dict(params or {}), seed
         self.device = str(device)
-        self.use_gpu = self.device.startswith('cuda')
+        self.use_gpu = self.device.startswith('cuda')          # chỉ 'cuda'/'cuda:N' bật GPU; cpu/mps -> CPU
         self.gpu_id = self.device.split(':')[1] if ':' in self.device else '0'
 
     def fit(self, X_tr, y_tr, X_val, y_val):

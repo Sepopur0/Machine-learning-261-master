@@ -1,9 +1,4 @@
-"""[ĐÃ THAY THẾ] Dùng `scripts/run_gbdt.py --config configs/credit_g_dl.json` (runner chung experiments/runner.py).
-
-Script này tuning bằng TPE và ghi CSV thiếu các cột n_fit, n_val, tune_time, train_size nên KHÔNG khớp kết quả GBDT của B.
-Giữ lại chỉ để tham khảo. Mô tả gốc:
-
-Chạy MLP / ResNet / FT-Transformer / TabPFN trên một dataset với giao thức chung của nhóm.
+"""Chạy MLP / ResNet / FT-Transformer / TabPFN trên một dataset với giao thức chung của nhóm.
 
 Ví dụ (credit-g, đủ giao thức: 5-fold x 3 lần lặp = 15 lần chạy, cùng 20 trial tuning):
     python scripts/run_experiment.py --dataset credit_g --models mlp resnet ft_transformer tabpfn \
@@ -43,7 +38,7 @@ def parse():
     ap.add_argument("--n-train", type=int, nargs="*", default=None,
                     help="Learning curve: các cỡ tập train (subsample). Bỏ trống = dùng toàn bộ train.")
     ap.add_argument("--max-runs", type=int, default=None, help="Giới hạn số lần chạy (để chạy thử)")
-    ap.add_argument("--device", default="cpu")
+    ap.add_argument("--device", default="cuda")
     ap.add_argument("--out", default=None)
     ap.add_argument("--tpfn-max-train", type=int, default=10000,
                     help="Giới hạn mẫu train của TabPFN (v2 ~10k; bản 2.5 nhắm tới 50k) [kiểm tra]")

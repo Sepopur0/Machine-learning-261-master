@@ -296,7 +296,7 @@ def main(default_dataset=None, default_models=None, default_sizes=None):
     p.add_argument('--batch-size', type=int, default=128)
     p.add_argument('--threads', type=int, default=2)
     p.add_argument('--seed', type=int, default=0)
-    p.add_argument('--device', default='cpu')
+    p.add_argument('--device', default='cuda')
     p.add_argument('--train-sizes', nargs='+', default=None, help='Integers or full; includes validation')
     p.add_argument('--tuning-mode', choices=['first_split', 'per_split'], default='first_split')
     p.add_argument('--split-dir', default='splits')

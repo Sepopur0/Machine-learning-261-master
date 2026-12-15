@@ -1,0 +1,31 @@
+{
+  "dataset": "house_sales",
+  "models": [
+    "tabpfn",
+    "tabpfn_bagging"
+  ],
+  "out": "results/part_b/house_tabpfn",
+  "n_trials": 20,
+  "n_splits": 5,
+  "n_repeats": 2,
+  "max_epochs": 50,
+  "n_estimators": 1000,
+  "patience": 12,
+  "batch_size": 256,
+  "threads": 2,
+  "seed": 0,
+  "device": "cuda",
+  "train_sizes": [
+    1000,
+    2000,
+    5000,
+    10000,
+    null
+  ],
+  "tuning_mode": "first_split",
+  "split_dir": "splits",
+  "house_source_scale": "log",
+  "val_fraction": 0.2,
+  "tabpfn_max_train": 1000,
+  "n_bags": 3
+}

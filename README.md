@@ -68,37 +68,37 @@ sh scripts/python_b.sh scripts/run_gbdt.py --dataset credit_g \
 Các cấu hình tái lập lần chạy chính:
 
 ```bash
-sh scripts/python_b.sh scripts/run_gbdt.py --config configs/credit_g_cpu.json
+sh scripts/python_b.sh scripts/run_gbdt.py --config configs/credit_g_gpu.json
 PART_B_TUNING_WORKERS=3 sh scripts/python_b.sh scripts/run_learning_curve.py \
-  --config configs/house_cpu.json
-sh scripts/python_b.sh scripts/run_learning_curve.py --config configs/house_tabpfn_cpu.json
+  --config configs/house_gpu.json
+sh scripts/python_b.sh scripts/run_learning_curve.py --config configs/house_tabpfn_gpu.json
 ```
 
-Cấu hình cuối trên máy Apple Silicon có GPU Metal:
+Cấu hình cuối (chạy trên GPU NVIDIA, ví dụ T4 trên Colab):
 
 ```bash
 sh scripts/python_b.sh scripts/run_learning_curve.py --config configs/house_final.json
 ```
 
-`house_final.json` giữ CPU cho GBDT/MLP/ResNet/MLP+PLE và dùng MPS cho FT-Transformer,
-TabPFN v2, bagging. Có 8 mô hình/biến thể ở 5 mức dữ liệu × 10 lượt và bagging ở full ×
+`house_final.json` đặt `"device": "cuda"` cho mọi mô hình: XGBoost và CatBoost chạy GPU, LightGBM luôn chạy CPU
+(bản pip không hỗ trợ CUDA), còn MLP, ResNet, FT-Transformer, MLP+PLE, TabPFN v2 và bagging chạy GPU. Có 8 mô hình/biến thể ở 5 mức dữ liệu × 10 lượt và bagging ở full ×
 10 lượt, tổng **410 lượt model-fit**, chưa kể tuning và ensemble. Bagging tập trung ở full
 để đánh giá cải tiến, không lặp lại cả learning curve. Giới hạn TabPFN 1.000 mẫu/thành viên
 được giữ nguyên để kiểm soát tài nguyên. Kết quả cuối ghi vào `results/part_b/house_final/`.
-Trong môi trường có sandbox, MPS có thể không xuất hiện; chạy lệnh này ở terminal thông thường.
-Chỉ đặt `PART_B_TUNING_WORKERS>1` cho CPU khi đủ RAM; các process trên cùng GPU có thể tranh tài nguyên.
+Cần máy có GPU NVIDIA và PyTorch bản CUDA; không có GPU thì runner báo lỗi thay vì lặng lẽ chạy CPU.
+Giữ `PART_B_TUNING_WORKERS=1` khi dùng GPU; nhiều process trên cùng một GPU tranh tài nguyên.
 
 Các kết quả CPU phù hợp đã được chuyển bằng `scripts/import_b_runs.py`, có kiểm tra fingerprint,
 split, ngân sách, phiên bản thư viện và thiết bị từng mô hình; nguồn gốc được ghi trong record.
 Các thư mục `house_pilot`, `house_mps_pilot`, `house_main`, `house_tabpfn` là pilot hoặc lần chạy
 CPU được lưu trước khi chuyển cấu hình, không dùng như bộ kết quả hoàn chỉnh.
 
-`credit_g_cpu.json`: ba GBDT, 15 lượt, 20 trial/mô hình. `house_cpu.json`: XGBoost, LightGBM,
+`credit_g_gpu.json`: ba GBDT, 15 lượt, 20 trial/mô hình. `house_gpu.json`: XGBoost, LightGBM,
 CatBoost, MLP, ResNet, FT-Transformer, MLP+PLE; 10 lượt, 20 trial/mô hình; DL tối đa 50 epoch,
 batch 256, early stopping patience 12. Learning curve: 1k, 2k, 5k, 10k và full.
 
-`house_tabpfn_cpu.json`: TabPFN v2 đơn và bagging 3 tập con; tối đa 1.000 mẫu mỗi lần fit
-để chạy CPU. Đây là giới hạn tài nguyên riêng của TabPFN, phải ghi rõ khi so với mô hình
+`house_tabpfn_gpu.json`: TabPFN v2 đơn và bagging 3 tập con; tối đa 1.000 mẫu mỗi lần fit
+(giới hạn giữ từ lần chạy CPU/MPS để so sánh được). Đây là giới hạn tài nguyên riêng của TabPFN, phải ghi rõ khi so với mô hình
 train trên toàn bộ dữ liệu. CPU có thể rất chậm. GPU có thể dùng giới hạn lớn hơn trong
 một cấu hình và thư mục output mới. Gói TabPFN và checkpoint là hai phiên bản khác nhau:
 gói 10.3.0 nhưng B chọn rõ checkpoint v2, không dùng mặc định thay đổi theo gói.
@@ -108,7 +108,7 @@ biến môi trường; script không mở trình duyệt đăng nhập hoặc l�
 Chọn một phần để tiếp tục, vẫn giữ nguyên manifest:
 
 ```bash
-sh scripts/python_b.sh scripts/run_house.py --config configs/house_cpu.json \
+sh scripts/python_b.sh scripts/run_house.py --config configs/house_gpu.json \
   --models mlp mlp_ple --max-runs 1
 ```
 
