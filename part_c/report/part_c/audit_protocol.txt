@@ -1,0 +1,17 @@
+== 1. Khóa giao thức giữa các thư mục cùng dataset
+== 2. Ghép cặp theo run_id (n_train, n_test)
+== 3. Số trial Optuna
+== 4. File split và data_audit
+== 5. Learning curve: mô hình nào có mức nào
+== 6. Số mẫu TabPFN thực sự fit
+CẢNH BÁO max_epochs khác nhau giữa các dataset: {'credit_g': 200, 'house_sales': 50, 'students': 100} (hợp lệ nhưng phải nêu trong báo cáo; xếp hạng liên dataset bị ảnh hưởng)
+CẢNH BÁO patience khác nhau giữa các dataset: {'credit_g': 16, 'house_sales': 12, 'students': 16} (hợp lệ nhưng phải nêu trong báo cáo; xếp hạng liên dataset bị ảnh hưởng)
+CẢNH BÁO batch_size khác nhau giữa các dataset: {'credit_g': 128, 'house_sales': 256, 'students': 128} (hợp lệ nhưng phải nêu trong báo cáo; xếp hạng liên dataset bị ảnh hưởng)
+CẢNH BÁO tabpfn_max_train khác nhau giữa các dataset: {'credit_g': 10000, 'house_sales': 1000, 'students': 10000} (hợp lệ nhưng phải nêu trong báo cáo; xếp hạng liên dataset bị ảnh hưởng)
+CẢNH BÁO splits/students.json KHÔNG có trong repo (split tái tạo được từ seed nhưng chưa được khóa/commit)
+CẢNH BÁO results/data_audit/students.json KHÔNG có trong repo (chưa có bằng chứng kiểm tra dữ liệu)
+CẢNH BÁO house_sales: tabpfn_bagging chỉ có mức ['full'], các mô hình khác có ['1000', '2000', '5000', '10000', 'full'] -> so sánh theo kích thước chỉ dùng được mô hình có ở mọi mức
+CẢNH BÁO students: resnet chỉ có mức ['full'], các mô hình khác có ['500', '1000', '2000', 'full'] -> so sánh theo kích thước chỉ dùng được mô hình có ở mọi mức
+CẢNH BÁO students: xgboost chỉ có mức ['full'], các mô hình khác có ['500', '1000', '2000', 'full'] -> so sánh theo kích thước chỉ dùng được mô hình có ở mọi mức
+CẢNH BÁO house_sales: TabPFN chỉ fit tối đa 1000 mẫu trong khi tập fit đầy đủ có 13833 (giới hạn tabpfn_max_train=1000) -> không so sánh TabPFN với mô hình dùng đủ dữ liệu như thể cùng điều kiện
+Không có LỖI giao thức.

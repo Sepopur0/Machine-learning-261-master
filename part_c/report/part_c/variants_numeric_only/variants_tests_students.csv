@@ -1,0 +1,5 @@
+model,variant,baseline,metric,drop_vs_baseline,n_pairs,wilcoxon_p,win_rate_baseline,wilcoxon_p_holm
+catboost,numeric_only,all,macro_f1,0.047422745342522984,15,6.103515625e-05,1.0,0.000244140625
+ft_transformer,numeric_only,all,macro_f1,0.02436695606419374,15,0.00152587890625,0.8,0.00152587890625
+mlp,numeric_only,all,macro_f1,0.04875289216422678,15,6.103515625e-05,1.0,0.000244140625
+tabpfn,numeric_only,all,macro_f1,0.04248874329134066,15,6.103515625e-05,1.0,0.000244140625

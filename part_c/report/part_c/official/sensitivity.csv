@@ -1,0 +1,2 @@
+rq,contrast,dataset,size,model_a,model_b,metric,n_pairs,mean_a,mean_b,advantage_a,ci_low,ci_high,wilcoxon_p,corrected_t_p
+nhạy cảm,TabPFN bagging vs GBDT,house_sales,full,tabpfn_bagging,lightgbm,rmse,10,0.17151094496273156,0.16623530551996907,-0.005275639442762489,-0.006750620725489751,-0.0038006581600352274,0.001953125,2.0216589288307686e-05

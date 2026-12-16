@@ -1,0 +1,78 @@
+{
+ "credit_g": {
+  "metric": "roc_auc",
+  "validation_scores": {
+   "catboost": 0.46840929485649313,
+   "xgboost": 0.46398472380585887,
+   "lightgbm": 0.47515157278718234,
+   "resnet": 0.4657791451862815,
+   "mlp": 0.45666275502921216,
+   "ft_transformer": 0.4702589222764374
+  },
+  "rq1_dl": "mlp",
+  "rq1_gbdt": "xgboost",
+  "rq2_dl": "mlp",
+  "rq2_gbdt": "xgboost",
+  "sizes": [
+   "100",
+   "200",
+   "500",
+   "full"
+  ]
+ },
+ "house_sales": {
+  "metric": "rmse",
+  "validation_scores": {
+   "catboost": 0.17178304011077417,
+   "resnet": 0.17589344978067584,
+   "mlp_ple": 0.1720293362833075,
+   "xgboost": 0.16868531694640893,
+   "mlp": 0.1802304643170989,
+   "lightgbm": 0.1671996649669682,
+   "ft_transformer": 0.17237852406240808
+  },
+  "rq1_dl": "ft_transformer",
+  "rq1_gbdt": "lightgbm",
+  "rq2_dl": "ft_transformer",
+  "rq2_gbdt": "lightgbm",
+  "sizes": [
+   "1000",
+   "2000",
+   "5000",
+   "10000",
+   "full"
+  ]
+ },
+ "students": {
+  "metric": "macro_f1",
+  "validation_scores": {
+   "catboost": 0.5529383900821883,
+   "resnet": 0.5757894083123807,
+   "xgboost": 0.5520064171144416,
+   "mlp": 0.5771410566439625,
+   "lightgbm": 0.5559653835392419,
+   "ft_transformer": 0.5714704930866935
+  },
+  "rq1_dl": "ft_transformer",
+  "rq1_gbdt": "xgboost",
+  "rq2_dl": "ft_transformer",
+  "rq2_gbdt": "catboost",
+  "sizes": [
+   "500",
+   "1000",
+   "2000",
+   "full"
+  ]
+ },
+ "students_rq3": {
+  "gbdt_reference": "catboost",
+  "dl": "ft_transformer",
+  "variants": [
+   "all",
+   "numeric_only",
+   "categorical_only",
+   "no_sem2",
+   "no_sem"
+  ]
+ }
+}
